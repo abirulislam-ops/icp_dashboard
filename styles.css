@@ -3760,10 +3760,8 @@ body.modal-open {
 }
 
 .icp-detail-field {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 12px;
-  padding: 6px 0;
+  display: block;
+  padding: 7px 0;
   border-bottom: 1px solid var(--line-2);
 }
 
@@ -3772,13 +3770,18 @@ body.modal-open {
 }
 
 .icp-detail-key {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink-2);
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 2px;
 }
 
 .icp-detail-val {
-  font-size: 13px;
+  display: block;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -3797,8 +3800,7 @@ body.modal-open {
 
 @media (max-width: 760px) {
   .icp-detail-field {
-    grid-template-columns: 1fr;
-    gap: 2px;
+    padding: 8px 0;
   }
 }
 
@@ -3876,3 +3878,25 @@ body.modal-open {
   color: var(--gold);
   margin-bottom: 4px;
 }
+
+/* ==========================================================================
+   RACI matrix
+   ========================================================================== */
+
+.raci-table td,
+.raci-table th {
+  text-align: center;
+  font-weight: 700;
+}
+
+.raci-table th:first-child,
+.raci-table .raci-activity {
+  text-align: left;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.raci-a { background: var(--red-soft); color: var(--red); }
+.raci-r { background: var(--green-soft); color: var(--green); }
+.raci-c { background: var(--teal-soft); color: var(--teal); }
+.raci-i { background: var(--slate-soft); color: var(--slate); }

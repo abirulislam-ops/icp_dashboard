@@ -577,19 +577,24 @@
 
   var GENERIC_TEXT_RE = /complete this page last|a short, factual view|one-page overview|brings together|earns how much|demographics tell us who|fill this from research|record every gap|one gap per row|keep findings separate|fill every section|replace grey italic|one profile card per icp|separate b2c and b2b|every number needs a source|product fit must be specific|run the quality checklist|right-click the table|this template follows|complete this section last|instructions for brand custodians/i;
 
+  function stripSlNo(text) {
+    return String(text).replace(/^\d{1,2}\.\s+/, "");
+  }
+
   function renderDocField(f) {
-    var vals = (f.values || []).map(function (v) { return esc(v); }).join(" ").trim();
-    if (!f.label && !vals) return "";
-    if (f.label === "—" && (!vals || vals === "—")) return "";
+    var label = stripSlNo(f.label || "");
+    var vals = (f.values || []).map(function (v) { return esc(stripSlNo(v)); }).join(" ").trim();
+    if (!label && !vals) return "";
+    if (label === "—" && (!vals || vals === "—")) return "";
     if (!vals) {
-      if (GENERIC_TEXT_RE.test(f.label)) return ""; // generic template instruction
-      return '<p class="icp-detail-para icp-detail-label">' + esc(f.label) + "</p>";
+      if (GENERIC_TEXT_RE.test(label)) return "";
+      return '<p class="icp-detail-para icp-detail-label">' + esc(label) + "</p>";
     }
-    if (!f.label) return '<p class="icp-detail-para">' + vals + "</p>";
+    if (!label) return '<p class="icp-detail-para">' + vals + "</p>";
     return (
       '<div class="icp-detail-field">' +
-        '<span class="icp-detail-key">' + esc(f.label) + "</span>" +
-        '<span class="icp-detail-val">' + vals + "</span>" +
+        '<div class="icp-detail-key">' + esc(label) + "</div>" +
+        '<div class="icp-detail-val">' + vals + "</div>" +
       "</div>"
     );
   }
@@ -600,20 +605,28 @@
            /^13\.\s+Quality Checklist/i.test(text);
   }
 
+  function sectionIcon(title) {
+    if (/Executive Summary/i.test(title)) return "chart";
+    if (/Brand Snapshot/i.test(title)) return "layers";
+    if (/Market Context/i.test(title)) return "trend";
+    if (/Summary Matrix/i.test(title)) return "grid";
+    if (/Profile Cards/i.test(title)) return "users";
+    if (/Prioritisation/i.test(title)) return "target";
+    if (/Product Fit/i.test(title)) return "check-square";
+    if (/Anti-ICP/i.test(title)) return "x";
+    if (/Synergy/i.test(title)) return "shield";
+    if (/Capability/i.test(title)) return "trend";
+    if (/Accountability|RACI/i.test(title)) return "users";
+    return "file";
+  }
+
   function renderDocSections(sbu) {
     var fp = (typeof FULL_PROFILES !== "undefined" && FULL_PROFILES[sbu.code]) || null;
     if (!fp || !fp.available || !fp.blocks) return "";
     var blocks = fp.blocks;
-    var html = "";
+    var sections = [];
+    var cur = null;
     var started = false;
-    var skip = false;
-    var inSection = false;
-    var inSub = false;
-    var inSubSec = false;
-
-    function closeSubSec() { if (inSubSec) { html += "</div>"; inSubSec = false; } }
-    function closeSub() { closeSubSec(); if (inSub) { html += "</div>"; inSub = false; } }
-    function closeSection() { closeSub(); if (inSection) { html += "</div></section>"; inSection = false; } }
 
     blocks.forEach(function (b) {
       if (!started) {
@@ -621,31 +634,79 @@
         if (!started) return;
       }
       if (b.t === "h" && b.level === 1) {
-        closeSection();
-        skip = isSkippedSection(b.text);
-        if (!skip) {
-          html += '<section class="doc-section"><h3 class="doc-section-title">' + esc(b.text) + '</h3><div class="doc-section-body">';
-          inSection = true;
+        cur = null;
+        if (!isSkippedSection(b.text)) {
+          cur = { title: b.text, blocks: [] };
+          sections.push(cur);
         }
         return;
       }
-      if (skip || !inSection) return;
-      if (b.t === "h" && b.level === 2) {
-        closeSub();
-        html += '<div class="doc-sub"><h4 class="doc-sub-title">' + esc(b.text) + '</h4><div class="doc-sub-body">';
-        inSub = true;
-        return;
-      }
-      if (b.t === "h" && b.level === 3) {
-        closeSubSec();
-        html += '<div class="doc-subsec"><h5 class="doc-subsec-title">' + esc(b.text) + '</h5>';
-        inSubSec = true;
-        return;
-      }
-      html += renderDocField(b);
+      if (cur) cur.blocks.push(b);
     });
-    closeSection();
+
+    return sections.map(function (sec) {
+      var body = /RACI|Roles\s*&\s*Accountability/i.test(sec.title)
+        ? renderRaciTable(sec.blocks)
+        : renderDocBlocks(sec.blocks);
+      return '<section class="doc-section"><h3 class="doc-section-title">' + icon(sectionIcon(sec.title)) + esc(sec.title) + '</h3><div class="doc-section-body">' + body + '</div></section>';
+    }).join("");
+  }
+
+  function renderDocBlocks(blocks) {
+    var html = "";
+    var inSub = false;
+    var inSubSec = false;
+    function closeSubSec() { if (inSubSec) { html += "</div>"; inSubSec = false; } }
+    function closeSub() { closeSubSec(); if (inSub) { html += "</div>"; inSub = false; } }
+    blocks.forEach(function (b) {
+      if (b.t === "h") {
+        if (b.level === 2) {
+          closeSub();
+          html += '<div class="doc-sub"><h4 class="doc-sub-title">' + esc(b.text) + '</h4><div class="doc-sub-body">';
+          inSub = true;
+        } else if (b.level === 3) {
+          closeSubSec();
+          html += '<div class="doc-subsec"><h5 class="doc-subsec-title">' + esc(b.text) + '</h5>';
+          inSubSec = true;
+        }
+      } else {
+        html += renderDocField(b);
+      }
+    });
+    closeSub();
     return html;
+  }
+
+  function renderRaciTable(blocks) {
+    var fields = blocks.filter(function (b) { return b.t === "f"; });
+    var cells = [];
+    fields.forEach(function (f) {
+      cells.push(stripSlNo(f.label || ""));
+      cells.push((f.values && f.values[0]) ? f.values[0] : "");
+    });
+    var cols = 8; // Activity + 7 roles (standard RACI template)
+    if (cells.length < cols * 2) return renderDocBlocks(blocks);
+    var html = '<div class="table-wrap"><table class="data-table raci-table">';
+    html += '<thead><tr>' + cells.slice(0, cols).map(function (c) { return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    for (var r = cols; r < cells.length; r += cols) {
+      var row = cells.slice(r, r + cols);
+      if (row.length < cols) continue;
+      html += '<tr>' + row.map(function (c, ci) {
+        if (ci === 0) return '<td class="raci-activity">' + esc(c) + '</td>';
+        return '<td class="' + raciClass(c) + '">' + esc(c) + '</td>';
+      }).join("") + '</tr>';
+    }
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function raciClass(text) {
+    var t = String(text).trim();
+    if (/^A\b/.test(t)) return "raci-a";
+    if (/^R\b/.test(t)) return "raci-r";
+    if (/^C\b/.test(t)) return "raci-c";
+    if (/^I\b/.test(t)) return "raci-i";
+    return "";
   }
 
   function renderSbuDetail(id) {

@@ -1416,7 +1416,7 @@ const DASHBOARD_DATA = {
     {
       id: "automobile",
       code: "AMO",
-      name: "Akij Automobile",
+      name: "AKIJ Automobile (Tyre)",
       legalName: "AKIJ Automobile Industries Ltd. (AAIL)",
       sector: "Automotive & Engineering (Tyre)",
       brands: "Aolong; Birla; Sanny Forklift",
