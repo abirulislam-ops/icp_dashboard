@@ -27,10 +27,10 @@ ready is the answer?"*
 | Akij Cement (CEM) | 40% | Incomplete | 6 |
 | AKIJ iBOS (IBOS) | 40% | Incomplete | 4 |
 | Readymix (RMC) | 30% | Incomplete | 6 |
-| Akij Automobile (AMO) | 5% | Incomplete | 0 |
+| Akij Automobile (AMO) | 15% | Incomplete | 0 |
 
 **Portfolio:** 15 of 41 SBUs submitted · 60 ICPs (59 commercial + 1 enabling) ·
-20 Tier 1 / priority · 59% average completeness · 4 complete, 2 substantial,
+20 Tier 1 / priority · 60% average completeness · 4 complete, 2 substantial,
 3 partial, 6 incomplete · 26 SBUs still pending.
 
 ---
@@ -43,6 +43,7 @@ ready is the answer?"*
 | `styles.css` | Design system, responsive layout, print styles. |
 | `data.js` | **Source of truth.** All SBU/ICP data, dimension definitions, scoring tiers, pending-SBU list, portfolio notes. |
 | `app.js` | Hash routing, rendering for all six views, filters, ICP modal, CSV export. |
+| `fetch-sources.js` | Node script that downloads each SBU's live Google Doc as plain text into `sources/`. |
 | `README.md` | This file. |
 
 No build step, no external CDN, no runtime dependencies. Open `index.html`
@@ -181,6 +182,49 @@ add it to `sbus` using the schema below, then bump `meta.updated`.
 Keep `meta.totalSbus` in sync with the master SBU list. When you move an SBU
 from `pending` to `sbus`, the counts on the Overview and the tracker update
 automatically.
+
+---
+
+## Live data sources
+
+Each SBU's `sourceUrl` points to the live Google Doc that is the SBU's own
+working ICP document. The dashboard links to it from each SBU detail page
+("View source document"). When an SBU edits their document, the dashboard
+should be refreshed from it.
+
+| SBU | Google Doc |
+| --- | --- |
+| AKIJ Pharmacy | [open](https://docs.google.com/document/d/1AOf1Xt-gUa1DccwlDX-_ZwNBv1Bsyjjk/edit?usp=sharing) |
+| ENOVAR (ALEL) | [open](https://docs.google.com/document/d/1oJbuoiD_4YzEsGR1cQwuKB2QgtwOc1Ep/edit?usp=sharing) |
+| AKIJ Air | [open](https://docs.google.com/document/d/12qnGI2HrJehskiAhPcf52bq_LI-W1VLJ/edit?usp=sharing) |
+| Nextjobz | [open](https://docs.google.com/document/d/1KNdEdkdR26AwyvjdJc8w29MgG0Y1pSxdP3qdgBfH_hk/edit?usp=sharing) |
+| ORCA (ACEL) | [open](https://docs.google.com/document/d/1P75uRa0ch5StNGFAhjMG4asUGtf2qx90/edit?usp=sharing) |
+| Mediquip | [open](https://docs.google.com/document/d/1i1XpX_ob2Fha60JSMypZR0D8WYw1XcGXd563mG-zBHE/edit?usp=sharing) |
+| BPL | [open](https://docs.google.com/document/d/1aRtilo1M21Sfz1PJCekcK1GPr9RA6FEvSynZK4ANOGQ/edit?usp=sharing) |
+| Mediplex | [open](https://docs.google.com/document/d/1W2XTMYrX014Df4gmMN2u1P8fCX4wV8WRcLmpyflHhFQ/edit?usp=sharing) |
+| Readymix | [open](https://docs.google.com/document/d/1bXGihFsBP399HlkJ9AaO2ZFoxRNZz_Cz/edit?usp=sharing) |
+| Akij Essential | [open](https://docs.google.com/document/d/19c4qRbxkl81c6ffmPUCrnE8tfgI4ODt6wEmozYPqAGw/edit?usp=sharing) |
+| AKIJ Ispat | [open](https://docs.google.com/document/d/1i9NRXSZgFPvxdvEujOMwpeXicPXSNTlMR165NpKNuG0/edit?usp=sharing) |
+| Akij Cement (ACCL) | [open](https://docs.google.com/document/d/1qgZvqQXxBxjTFRiWhbpCDrH0ze3W51GklmkwFFNbFfE/edit?usp=sharing) |
+| Akij Automobile | [open](https://docs.google.com/document/d/1idI9cQL8Yv7o2nrOjfctw7uJQBurZ2kH/edit?usp=sharing) |
+| Benzol Lubricants | [open](https://docs.google.com/document/d/1Aimj7uJcOqkH7Ddb1uINay1ZOGYYtbqC/edit?usp=sharing) |
+| AKIJ iBOS | [open](https://docs.google.com/document/d/1tLD_pEy7VTqtSOYnf3EnbffJKDi1YyYB/edit?usp=sharing) |
+
+> Four of these documents (Nextjobz, Readymix, Akij Essential, Akij Cement) are
+> not publicly exportable, so `fetch-sources.js` cannot pull them automatically.
+> Fetch them manually and drop the text into `sources/` when they change.
+
+## Refreshing the dashboard when a document changes
+
+1. `node fetch-sources.js` — downloads every exportable Google Doc to `sources/<CODE>.txt`.
+2. Review the changed files and update that SBU's entry in `data.js` (ICPs,
+   revenue, dimensions, gaps).
+3. Run `node --check data.js && node --check app.js`, then open `index.html`
+   to confirm the view renders.
+4. Re-push the changed files to `main`.
+
+The scores and counts are computed from `data.js`, so once an SBU's entry is
+updated, the Overview, matrix, tracker and exports all update automatically.
 
 ---
 
