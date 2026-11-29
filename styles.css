@@ -4076,6 +4076,51 @@ body.modal-open {
 .raci-i { background: var(--slate-soft); color: var(--slate); }
 
 /* ==========================================================================
+   Document data tables (template-style)
+   ========================================================================== */
+
+.doc-section .table-wrap {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.doc-section .data-table {
+  min-width: 0;
+  font-size: 12px;
+}
+
+.doc-section .data-table th {
+  font-size: 9px;
+  padding: 8px 10px;
+  background: var(--card-2);
+  color: var(--ink-2);
+}
+
+.doc-section .data-table td {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.doc-section .data-table td.tt-first {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.fit-h { background: var(--green-soft); color: var(--green); font-weight: 700; text-align: center; }
+.fit-m { background: var(--amber-soft); color: var(--amber); font-weight: 700; text-align: center; }
+.fit-l { background: var(--slate-soft); color: var(--slate); font-weight: 700; text-align: center; }
+.fit-x { background: var(--red-soft); color: var(--red); font-weight: 700; text-align: center; }
+
+.doc-section .data-table td.raci-a,
+.doc-section .data-table td.raci-r,
+.doc-section .data-table td.raci-c,
+.doc-section .data-table td.raci-i {
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ==========================================================================
    SBU KPI stat cards
    ========================================================================== */
 

@@ -705,7 +705,6 @@
     var body = sections.map(function (sec) {
       var inner;
       if (/^Executive Summary/i.test(sec.title)) inner = execKpiCards(sbu) + renderKvTable(sec.blocks);
-      else if (/RACI|Roles\s*&\s*Accountability/i.test(sec.title)) inner = renderRaciTable(sec.blocks);
       else if (/^4\.\s+ICP Profile Cards/i.test(sec.title)) inner = renderIcpTabs(sec.blocks);
       else inner = renderDocBlocks(sec.blocks);
       return '<section class="doc-section" id="' + sec.id + '"><h2 class="doc-section-title">' + esc(sec.title) + '</h2>' + inner + '</section>';
@@ -731,11 +730,40 @@
           html += '<div class="doc-subsec"><h5 class="doc-subsec-title">' + esc(b.text) + '</h5>';
           inSubSec = true;
         }
+      } else if (b.t === "table") {
+        html += renderDataTable(b);
       } else {
         html += renderDocField(b);
       }
     });
     closeSub();
+    return html;
+  }
+
+  function renderDataTable(table) {
+    if (!table.header || !table.rows || !table.rows.length) return "";
+    var cols = table.columns || table.header.length;
+    var headerCells = table.header.slice(0, cols);
+    var html = '<div class="table-wrap"><table class="data-table">';
+    html += '<thead><tr>' + headerCells.map(function (c) { return '<th>' + esc(stripSlNo(c || "")) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    html += table.rows.map(function (row) {
+      return '<tr>' + row.slice(0, cols).map(function (c, ci) {
+        var cell = stripSlNo(c == null ? "" : c);
+        var cls = ci === 0 ? "tt-first" : "";
+        // color-code H/M/L/X and RACI letters in cells
+        var t = String(cell).trim();
+        if (/^H$/i.test(t)) cls += " fit-h";
+        else if (/^M$/i.test(t)) cls += " fit-m";
+        else if (/^L$/i.test(t)) cls += " fit-l";
+        else if (/^X$/i.test(t)) cls += " fit-x";
+        else if (/^A\/?R?$/.test(t) || /^A\b/.test(t)) cls += " raci-a";
+        else if (/^R\b/.test(t)) cls += " raci-r";
+        else if (/^C\b/.test(t)) cls += " raci-c";
+        else if (/^I\b/.test(t)) cls += " raci-i";
+        return '<td class="' + cls + '">' + esc(cell) + '</td>';
+      }).join("") + '</tr>';
+    }).join("");
+    html += '</tbody></table></div>';
     return html;
   }
 

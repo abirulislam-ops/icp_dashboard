@@ -17,11 +17,12 @@ const { DASHBOARD_DATA } = require("./data.js");
 const srcDir = path.join(__dirname, "sources");
 
 function headingLevel(t) {
-  if (/^\d+[A-Z]\.\d+/.test(t)) return 3; // 4A.1
-  if (/^\d+[A-Z]\.\s/.test(t)) return 2;  // 4A.
-  if (/^[A-Z]\.\s/.test(t)) return 3;     // A.
+  if (/^\d+\.\d+/.test(t)) return 3;       // 2.1, 3.1, 5.1 (subsection)
+  if (/^\d+[A-Z]\.\d+/.test(t)) return 3;  // 4A.1, 4A.18 (sub-subsection)
+  if (/^\d+[A-Z]\.\s/.test(t)) return 2;   // 4A., 4B. (ICP card)
+  if (/^[A-Z]\.\s/.test(t)) return 3;      // A., B. (appendix)
   if (/^(Executive Summary(\s*\(|$)|Table of Contents|Document Control & Approval|Sign-off|Prepared for)/.test(t)) return 1;
-  if (isLevel1Section(t)) return 1;        // 1. SBU & Brand Snapshot (known title)
+  if (isLevel1Section(t)) return 1;         // 1. SBU & Brand Snapshot (known title)
   return 0;
 }
 
@@ -64,60 +65,134 @@ function normalizeRaw(text) {
     .replace(/Not sized/g, "[No data Provided]");
 }
 
-function parse(text) {
-  const blocks = [];
-  let cur = null;
-  let expectValue = true; // first tab after a label = value; then alternate label/value
+// A cell that looks like a column header (short noun phrase, no sentence
+// punctuation, not a value/code/acronym).
+function isHeaderCell(c) {
+  const t = c.trim();
+  if (!t) return false;
+  if (/[.;:]$/.test(t)) return false;
+  if (/^(Y|N|-|—|Yes|No|Pass|Fail|N\/A|NA)$/i.test(t)) return false;
+  if (/^\d/.test(t) || /^[~\u2264\u2265<>]/.test(t)) return false;
+  if (/^BDT|^Tk\s/i.test(t) || /^Est\./i.test(t)) return false;
+  if (/ICP-\d/.test(t) || /^[A-Z]{2,8}-\d/.test(t)) return false;
+  if (/^[A-Z0-9 &/()\-]{1,6}$/.test(t) && /[A-Z]{2}/.test(t) && !/[a-z]/.test(t)) return false;
+  return t.length <= 40;
+}
 
-  const flush = () => {
-    if (cur) {
-      const values = cur.values.filter((v) => v.trim().length > 0);
-      if (cur.label || values.length) {
-        blocks.push({ t: "f", label: cur.label, values });
+function isHeadingText(c) {
+  const t = c.trim();
+  return /^\d+\.\d+/.test(t) || /^\d+[A-Z]\.\s/.test(t) || /^\d+\.\s/.test(t) || /^Appendix/i.test(t);
+}
+
+// Empty cells are treated as acceptable inside a header row (a lost column name).
+function isHeaderCell(c) {
+  const t = c.trim();
+  if (!t) return true;
+  if (/[.;:]$/.test(t)) return false;
+  if (/^(Y|N|-|—|Yes|No|Pass|Fail|N\/A|NA)$/i.test(t)) return false;
+  if (/^\d/.test(t) || /^[~\u2264\u2265<>]/.test(t)) return false;
+  if (/^v\d+\.\d+/i.test(t)) return false;              // v1.0 (version)
+  if (/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(t)) return false; // 27/11/2026 (date)
+  if (/^BDT|^Tk\s/i.test(t) || /^Est\./i.test(t)) return false;
+  if (/ICP-\d/.test(t) || /^[A-Z]{2,8}-\d/.test(t)) return false;
+  if (/^[A-Z0-9 &/()\-]{1,6}$/.test(t) && /[A-Z]{2}/.test(t) && !/[a-z]/.test(t)) return false;
+  return t.length <= 40;
+}
+
+function isHeadingText(c) {
+  const t = c.trim();
+  return /^\d+\.\d+/.test(t) || /^\d+[A-Z]\.\s/.test(t) || /^\d+\.\s/.test(t) || /^Appendix/i.test(t);
+}
+
+// Detect a multi-column table. Returns column count N (>=3) or 0.
+// Strategy: header row = first N cells (all header-like). Then the remaining
+// cells must form clean rows of N (divisibility) OR, failing that, we prefer
+// the header-scan length when divisibility is only slightly off (stray cell).
+function detectTableCols(cells) {
+  const T = cells.length;
+  if (T < 6) return 0;
+  // candidates where first N cells are header-like
+  for (let N = Math.min(12, T - 1); N >= 3; N--) {
+    let hok = true;
+    for (let j = 0; j < N; j++) if (!isHeaderCell(cells[j])) { hok = false; break; }
+    if (!hok) continue;
+    // a header row must not end with an empty cell (sparse sign-off tables)
+    if (cells[N - 1].trim() === "") continue;
+    const dataLen = T - N;
+    if (dataLen < N) continue;
+    if (dataLen % N === 0) {
+      // require at least one real (non-header, non-empty) body cell
+      let hasBody = false;
+      for (let j = N; j < T; j++) {
+        const t = cells[j].trim();
+        if (t && !isHeaderCell(cells[j])) { hasBody = true; break; }
       }
-      cur = null;
-    }
-    expectValue = true;
-  };
-
-  for (const raw of text.split(/\r?\n/)) {
-    const isTab = raw[0] === "\t";
-    const line = raw.replace(/^\t+/, "").trimEnd();
-    if (!line.trim()) {
-      flush();
-      continue;
-    }
-
-    const hl = !isTab ? headingLevel(line.trim()) : 0;
-    if (hl) {
-      flush();
-      blocks.push({ t: "h", level: hl, text: line.trim() });
-      continue;
-    }
-
-    if (!isTab) {
-      flush();
-      cur = { label: line.trim(), values: [] };
-      expectValue = true;
-    } else if (expectValue) {
-      if (!cur) cur = { label: "", values: [] };
-      cur.values.push(line.trim());
-      expectValue = false;
-    } else {
-      // alternating: this tab line is actually a new label (or heading) in a flattened table
-      flush();
-      const hl2 = headingLevel(line.trim());
-      if (hl2) {
-        blocks.push({ t: "h", level: hl2, text: line.trim() });
-        expectValue = true;
-      } else {
-        cur = { label: line.trim(), values: [] };
-        expectValue = true;
-      }
+      if (hasBody) return N;
     }
   }
-  flush();
+  return 0;
+}
+
+function parse(text) {
+  const blocks = [];
+  const lines = text.split(/\r?\n/).map((raw) => {
+    const m = raw.match(/^(\t*)(.*)$/);
+    return { depth: m[1].length, text: m[2].replace(/\s+$/, "") };
+  });
+
+  const groups = [];
+  let cur = null;
+  for (const r of lines) {
+    if (r.depth === 0) {
+      if (r.text.trim() === "") { if (cur) { groups.push(cur); cur = null; } continue; }
+      if (cur) groups.push(cur);
+      cur = { cells: [r.text] };
+    } else {
+      if (cur) cur.cells.push(r.text);
+      else cur = { cells: [r.text] };
+    }
+  }
+  if (cur) groups.push(cur);
+
+  for (const g of groups) {
+    const cells = g.cells;
+    const first = cells[0].trim();
+    const hl = headingLevel(first);
+    if (hl) {
+      blocks.push({ t: "h", level: hl, text: first });
+      const rest = cells.slice(1);
+      if (!rest.length) continue;
+      pushGroup(blocks, rest);
+      continue;
+    }
+    pushGroup(blocks, cells);
+  }
   return blocks;
+}
+
+function pushGroup(blocks, cells) {
+  // strip trailing empty cells and heading-like cells (leaked from next section)
+  while (cells.length && cells[cells.length - 1].trim() === "") cells.pop();
+  while (cells.length && isHeadingText(cells[cells.length - 1])) cells.pop();
+
+  const N = detectTableCols(cells);
+  if (N >= 3) {
+    const rows = [];
+    for (let i = N; i < cells.length; i += N) {
+      const row = cells.slice(i, i + N);
+      if (row.length === N) rows.push(row);
+    }
+    blocks.push({ t: "table", columns: N, header: cells.slice(0, N), rows });
+    return;
+  }
+  if (!cells.length) return;
+  if (cells.length >= 2) {
+    const label = cells[0].trim();
+    const values = cells.slice(1).map((c) => c.trim()).filter((v) => v.length > 0);
+    blocks.push({ t: "f", label, values });
+    return;
+  }
+  blocks.push({ t: "f", label: cells[0].trim(), values: [] });
 }
 
 const profiles = {};
