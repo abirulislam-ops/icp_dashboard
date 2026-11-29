@@ -851,6 +851,10 @@
     var sbu = sbuById(id);
     if (!sbu) return notFound("That SBU is not in the submitted set.");
 
+    if (sbu.id === "pharmacy" && typeof PHARMACY_CONTENT !== "undefined") {
+      return renderPharmacyDetail(sbu);
+    }
+
     var score = scoreOf(sbu);
     var status = statusFor(score);
     var docSections = renderDocSections(sbu);
@@ -888,6 +892,82 @@
 
   function metaItem(label, value) {
     return '<div class="meta-item"><dt>' + esc(label) + "</dt><dd>" + esc(value) + "</dd></div>";
+  }
+
+  /* ------------------------------------------------------------------------
+     Pharmacy template dashboard (exact copy, navy/gold theme)
+     ------------------------------------------------------------------------ */
+
+  var pharmaState = { cur: "ICP-01", tab: 0 };
+
+  function pharmaNavLabel(title) {
+    return String(title).replace(/&amp;/g, "&").replace(/^\d+\.\s/, "");
+  }
+
+  function renderPharmacyDetail(sbu) {
+    var pc = PHARMACY_CONTENT;
+    var nav = '<nav class="doc-nav"><div class="doc-nav-inner">' +
+      pc.sections.map(function (sec) {
+        return '<button class="doc-nav-link" type="button" data-action="doc-scroll" data-target="pharma-' + sec.id + '">' + esc(pharmaNavLabel(sec.t)) + '</button>';
+      }).join("") +
+      '</div></nav>';
+
+    var body = pc.sections.map(function (sec) {
+      return '<section class="doc-section pharma-section" id="pharma-' + sec.id + '">' +
+        '<h2 class="doc-section-title">' + esc(pharmaNavLabel(sec.t)) + '</h2>' +
+        '<p class="pharma-sub">' + esc(sec.sub) + '</p>' +
+        '<div class="pharma">' + sec.body + '</div>' +
+      '</section>';
+    }).join("");
+
+    var chips = [
+      esc(sbu.legalName),
+      esc(sbu.version) + " &middot; " + esc(sbu.docStatus),
+      "Submitted " + esc(sbu.submissionDate),
+      "Internal &ndash; Restricted"
+    ].map(function (c) { return '<span class="tpl-chip">' + c + "</span>"; }).join("");
+
+    return (
+      '<header class="tpl-header">' +
+        '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Overview</a>" +
+        '<h1>' + esc(sbu.name) + " &mdash; Ideal Customer Profile Dashboard</h1>" +
+        '<p>FY2026-27 &middot; Demographic Segmentation &amp; Product-Fit Plan &middot; Prepared for the Managing Director, AKIJ Resource</p>' +
+        '<div class="tpl-chips">' + chips + "</div>" +
+      "</header>" +
+
+      '<div class="tpl-body">' +
+        (sbu.sourceUrl ? '<div class="source-row"><a class="source-link" href="' + esc(sbu.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + icon("arrow-up-right") + "View source document</a></div>" : "") +
+        nav +
+        body +
+        '<p class="pharma-footer">Source: AKIJ_Pharmacy_ICP_Profile_FY2026-27_v1.0.docx &middot; &ldquo;Est.&rdquo; = management estimate as stated in the report</p>' +
+      "</div>"
+    );
+  }
+
+  function renderPharmaCards() {
+    var pc = PHARMACY_CONTENT;
+    var cur = pharmaState.cur;
+    var o = pc.icp[cur];
+    if (!o) return "";
+    var ks = Object.keys(o.tabs);
+    if (pharmaState.tab >= ks.length) pharmaState.tab = 0;
+    var tabKey = ks[pharmaState.tab];
+    var icpBtns = Object.keys(pc.icp).map(function (k) {
+      return '<button class="pharma-tab ' + (k === cur ? "on" : "") + '" type="button" data-action="pharma-icp" data-code="' + k + '">' + esc(k) + "</button>";
+    }).join("");
+    var tabBtns = ks.map(function (k, i) {
+      return '<button class="pharma-tab ' + (i === pharmaState.tab ? "on" : "") + '" type="button" data-action="pharma-subtab" data-idx="' + i + '">' + esc(k) + "</button>";
+    }).join("");
+    return '<div class="pharma-tabs">' + icpBtns + '</div>' +
+      '<div class="pharma-card-name"><b>' + esc(cur) + ' &middot; ' + esc(o.n) + '</b></div>' +
+      '<div class="pharma-tabs">' + tabBtns + '</div>' +
+      o.tabs[tabKey];
+  }
+
+  function bindPharmaCards() {
+    var host = document.getElementById("pharma-cards");
+    if (!host) return;
+    host.innerHTML = renderPharmaCards();
   }
 
   /* ------------------------------------------------------------------------
@@ -1498,6 +1578,7 @@
     setCrumb(route);
     document.title = "AKIJ Resource | " + (route.page === "sbu" && sbuById(route.param) ? sbuById(route.param).name : (route.page.charAt(0).toUpperCase() + route.page.slice(1)));
     bindPageEvents();
+    bindPharmaCards();
     closeSidebar();
     window.scrollTo(0, 0);
   }
@@ -1644,6 +1725,19 @@
         event.preventDefault();
         var target = document.getElementById(actionEl.getAttribute("data-target"));
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (action === "pharma-icp") {
+        event.preventDefault();
+        pharmaState.cur = actionEl.getAttribute("data-code");
+        pharmaState.tab = 0;
+        bindPharmaCards();
+        return;
+      }
+      if (action === "pharma-subtab") {
+        event.preventDefault();
+        pharmaState.tab = parseInt(actionEl.getAttribute("data-idx"), 10) || 0;
+        bindPharmaCards();
         return;
       }
       if (action === "open-sbu") {

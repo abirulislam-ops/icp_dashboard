@@ -4243,3 +4243,202 @@ body.modal-open {
   color: var(--navy-2);
   margin: 0 0 10px;
 }
+
+/* ==========================================================================
+   Pharmacy template dashboard content (navy/gold theme)
+   ========================================================================== */
+
+.pharma-section .doc-section-title {
+  border-left-color: var(--gold);
+}
+
+.pharma-sub {
+  color: var(--muted);
+  margin: -6px 0 16px;
+  font-size: 13px;
+}
+
+.pharma h3 {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 18px 0 8px;
+}
+
+.pharma .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pharma .k {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.pharma .k b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--gold);
+}
+
+.pharma .k span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.pharma .card {
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-xs);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.pharma .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.pharma .tw {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  margin-bottom: 10px;
+}
+
+.pharma table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.pharma table th {
+  background: var(--card-2);
+  text-align: left;
+  padding: 7px 9px;
+  position: sticky;
+  top: 0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.pharma table td {
+  padding: 6px 9px;
+  border-top: 1px solid var(--line-2);
+  vertical-align: top;
+  color: var(--ink-2);
+}
+
+.pharma table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pharma .tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.pharma .t2 {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.pharma .no {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.pharma .bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 3px 0 8px;
+}
+
+.pharma .bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.pharma .note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pharma .tabs,
+.pharma-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pharma-tab {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+}
+
+.pharma-tab:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.pharma-tab.on {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.pharma-card-name {
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-xs);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  color: var(--navy-2);
+}
+
+.pharma .mx td:not(:first-child) {
+  text-align: center;
+  font-weight: 700;
+}
+
+.pharma .H { color: var(--green); font-weight: 700; }
+.pharma .M { color: var(--amber); font-weight: 700; }
+.pharma .L { color: var(--slate); font-weight: 700; }
+.pharma .X { color: var(--red); font-weight: 700; }
+
+.pharma-footer {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 11.5px;
+}
