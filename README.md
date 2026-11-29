@@ -13,19 +13,25 @@ ready is the answer?"*
 
 | SBU | Completeness | Status | ICPs |
 | --- | ---: | --- | ---: |
+| AKIJ Ispat (AIL) | 90% | Complete | 5 |
 | ENOVAR (ALEL) | 90% | Complete | 5 |
+| Akij Essential (AEL) | 85% | Complete | 6 |
 | AKIJ Pharmacy (PHM) | 85% | Complete | 3 |
 | AKIJ Air (AKA) | 80% | Substantially complete | 5 |
 | Nextjobz (NJZ) | 75% | Substantially complete | 4 |
 | ORCA | 65% | Partial | 4 |
 | Mediquip (MDQ) | 60% | Partial | 3 |
+| Benzol Lubricants (BNZ) | 55% | Partial | 3 |
 | BPL | 45% | Incomplete | 3 |
 | Mediplex (MPLX) | 45% | Incomplete | 3 |
+| Akij Cement (CEM) | 40% | Incomplete | 6 |
+| AKIJ iBOS (IBOS) | 40% | Incomplete | 4 |
 | Readymix (RMC) | 30% | Incomplete | 6 |
+| Akij Automobile (AMO) | 5% | Incomplete | 0 |
 
-**Portfolio:** 9 of 41 SBUs submitted · 36 ICPs (35 commercial + 1 enabling) ·
-13 Tier 1 / priority · 64% average completeness · 2 complete, 2 substantial,
-2 partial, 3 incomplete · 32 SBUs still pending.
+**Portfolio:** 15 of 41 SBUs submitted · 60 ICPs (59 commercial + 1 enabling) ·
+20 Tier 1 / priority · 59% average completeness · 4 complete, 2 substantial,
+3 partial, 6 incomplete · 26 SBUs still pending.
 
 ---
 
