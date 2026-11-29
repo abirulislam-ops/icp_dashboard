@@ -629,6 +629,8 @@
         metaItem("Submitted / period", sbu.submissionDate + " &middot; " + sbu.period) +
       "</div>" +
 
+      (sbu.sourceUrl ? '<div class="source-row"><a class="source-link" href="' + esc(sbu.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + icon("arrow-up-right") + "View source document (Google Docs)</a></div>" : "") +
+
       '<div class="revenue-strip">' +
         '<div class="revenue-cell"><div class="label">Last reported revenue</div><div class="value">' + esc(sbu.revenueActual) + '</div><div class="note">' + esc(sbu.revenueBasis) + "</div></div>" +
         '<div class="revenue-cell"><div class="label">FY2026-27 target</div><div class="value">' + esc(sbu.revenueTarget) + '</div><div class="note">As stated in the submission</div></div>' +
