@@ -555,6 +555,19 @@
      SBU detail
      ------------------------------------------------------------------------ */
 
+  function shareBar(share) {
+    var m = String(share).match(/(\d+(?:\.\d+)?)\s*%/);
+    if (!m) return "";
+    var pct = Math.min(100, parseFloat(m[1]));
+    return (
+      '<div class="icp-card-bar">' +
+        '<span class="icp-card-bar-label">Revenue share</span>' +
+        '<div class="icp-card-bar-track"><i style="width:' + pct + '%"></i></div>' +
+        '<span class="icp-card-bar-value">' + esc(share) + "</span>" +
+      "</div>"
+    );
+  }
+
   function icpCard(icp) {
     return (
       '<article class="icp-card">' +
@@ -566,9 +579,9 @@
         '<div class="icp-card-grid">' +
           modalField("Segment", icp.segment) +
           modalField("FY27 revenue", icp.revenue) +
-          modalField("Revenue share", icp.share) +
           modalField("Growth / role", icp.growth) +
         "</div>" +
+        shareBar(icp.share) +
         '<div class="icp-card-section"><h4>Hero products</h4><p>' + esc(icp.hero) + "</p></div>" +
         '<div class="icp-card-section"><h4>Key offer</h4><p>' + esc(icp.offer) + "</p></div>" +
       "</article>"

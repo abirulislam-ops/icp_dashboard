@@ -3939,3 +3939,39 @@ body.modal-open {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* ICP card revenue-share bar */
+.icp-card-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.icp-card-bar-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.icp-card-bar-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.icp-card-bar-track i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: 4px;
+}
+
+.icp-card-bar-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
