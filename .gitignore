@@ -1,5 +1,6 @@
 # Internal source materials - do not publish to GitHub
 Resources/
+sources/
 *.doc
 *.docx
 *.pdf
