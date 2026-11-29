@@ -1603,6 +1603,114 @@ const DASHBOARD_DATA = {
         "Reconcile package/commercial terms into one controlled quote sheet (IBOS-ICP-D-02).",
         "Approve the contribution method and dated baseline (IBOS-ICP-D-03)."
       ]
+    },
+    {
+      id: "apdl",
+      code: "APDL",
+      name: "AKIJ Property Development",
+      legalName: "AKIJ Property Development Limited (APDL) - real estate arm of AKIJ Resource",
+      sector: "Real Estate",
+      brands: "AKIJ Property Development (master brand); illustrative concept projects: AKIJ Heights Dhanmondi, AKIJ Pristine - Gulshan, AKIJ Urban Hub - Banani",
+      custodian: "AYM Mushfiqur Rahman",
+      head: "[To be confirmed]",
+      submissionDate: "29 Nov 2026",
+      version: "v1.0",
+      docStatus: "Draft - for SBU Head review",
+      period: "FY2026-27 (pre-launch year)",
+      sourceDoc: "APDL ICP Template.docx",
+      sourceUrl: "https://docs.google.com/document/d/1aAzwii_bjdsd17CUJlz14iGJyFAplNGI/edit?usp=sharing",
+      revenueBasis: "Not provided - pre-launch; no approved FY27 target",
+      revenueActual: "[Evidence required]",
+      revenueTarget: "[Evidence required]",
+      revenueNote: "Pre-launch year. No project inventory, unit mix or price list yet; all revenue and economics fields are [Evidence required]. Three illustrative concept projects; ICP-04 (landowner / JV partner) flagged for evaluation after research.",
+      dimensions: {
+        ownership: { s: 0.5, note: "Custodian, version and date present. SBU Head and all approvers are [To be confirmed]." },
+        register: { s: 1, note: "Three coded ICPs (2 B2C, 1 B2B), mutually exclusive and tiered; ICP-04 deferred." },
+        depth: { s: 1, note: "Full cards with demographics, psychographics, needs and buying roles (illustrative)." },
+        sizing: { s: 0, note: "No TAM/SAM/SOM; segment sizes [Evidence required]." },
+        revenue: { s: 0, note: "No FY27 target or revenue allocation (pre-revenue)." },
+        economics: { s: 0, note: "No revenue, margin or cost-to-serve; offers [Evidence required]." },
+        evidence: { s: 0.5, note: "Secondary market research cited (TBS, Daily Star, Daily Sun, Bangladesh Bank); no internal data." },
+        prioritisation: { s: 1, note: "Fit and Attractiveness scored (Est.); tiers assigned (ICP-03 Tier 1)." },
+        execution: { s: 0.5, note: "Six-gap register with owners and an action plan; budgets [Evidence required]." },
+        validation: { s: 0, note: "Checklist and sign-off pending; no approvals." }
+      },
+      icps: [
+        {
+          code: "APDL-ICP-01",
+          name: "Farhan & Nusrat - Premium Urban Family Homebuyer",
+          type: "B2C",
+          tier: 2,
+          tierLabel: "Tier 2 - Build Capability (Est.)",
+          segment: "[Evidence required]",
+          revenue: "[Evidence required]",
+          share: "[Evidence required]",
+          growth: "[Evidence required] - pre-revenue",
+          hero: "AKIJ Heights Dhanmondi (illustrative)",
+          offer: "Milestone-linked instalments + early-booking price lock (Proposed)",
+          evidence: "Limited"
+        },
+        {
+          code: "APDL-ICP-02",
+          name: "Nasir - Expatriate (NRB) Investor-Buyer",
+          type: "B2C",
+          tier: 2,
+          tierLabel: "Tier 2 - Build Capability (Est.)",
+          segment: "[Evidence required]",
+          revenue: "[Evidence required]",
+          share: "[Evidence required]",
+          growth: "[Evidence required] - pre-revenue",
+          hero: "AKIJ Urban Hub - Banani (illustrative)",
+          offer: "Remote buying kit + managed-rental service (Proposed)",
+          evidence: "Limited"
+        },
+        {
+          code: "APDL-ICP-03",
+          name: "Rafiq - Corporate Space Decision Maker (CFO / Head of Admin)",
+          type: "B2B",
+          tier: 1,
+          tierLabel: "Tier 1 - Invest & Defend (Est.)",
+          segment: "[Evidence required]",
+          revenue: "[Evidence required]",
+          share: "[Evidence required]",
+          growth: "[Evidence required] - pre-revenue",
+          hero: "AKIJ Pristine - Gulshan (illustrative)",
+          offer: "Multi-floor package + fit-out support (Proposed)",
+          evidence: "Limited"
+        }
+      ],
+      strengths: [
+        "Honest pre-launch framing - no revenue or data is invented.",
+        "Clean ICP taxonomy with a Tier 1 focus (corporate space buyers) and a deferred ICP-04.",
+        "Fit and Attractiveness scored separately with a six-gap register and named owners."
+      ],
+      gaps: [
+        { id: "APDL-ICP-G-01", priority: "P1", title: "No unique customer ID or master data", detail: "Pre-launch; no CRM yet. Every booking must later carry a unique customer ID." },
+        { id: "APDL-ICP-G-02", priority: "P1", title: "No primary demographic or psychographic research", detail: "Secondary research only; ICP scores remain Est. until buyer research is run." },
+        { id: "APDL-ICP-G-03", priority: "P0", title: "No actual projects, unit mix or price list", detail: "Concept projects only; no product-fit, revenue plan or offer costing is possible." },
+        { id: "APDL-ICP-G-04", priority: "P1", title: "No contribution after cost-to-serve", detail: "No operating history or cost data; profitability by ICP is unknown." },
+        { id: "APDL-ICP-G-05", priority: "P0", title: "No instalment credit or offer policy with margin floor", detail: "Credit exposure at launch is unmanaged until Finance sets the policy." },
+        { id: "APDL-ICP-G-06", priority: "P1", title: "No live sales contact points or CRM", detail: "Placeholder phone, email and website; leads cannot be captured yet." }
+      ],
+      missing: [
+        "SBU Head and approver names",
+        "Approved FY27 revenue target and ICP allocation",
+        "Actual projects, unit mix and price list",
+        "TAM/SAM/SOM and segment sizes",
+        "Primary buyer research",
+        "Cost-to-serve and margin floor policy"
+      ],
+      evidence: [
+        "APDL Profile Draft",
+        "The Business Standard (TBS), Daily Star, Daily Sun (2026)",
+        "Bangladesh Bank housing-loan data",
+        "Competitor price references"
+      ],
+      nextActions: [
+        "Confirm SBU Head and approve ICP-03 as Tier 1 focus.",
+        "Finalise project inventory, unit mix and price list.",
+        "Commission primary buyer research and set the credit/offer policy."
+      ]
     }
   ],
 
@@ -1629,7 +1737,6 @@ const DASHBOARD_DATA = {
     { name: "AKIJ Lifestyle / variety retail (Daiso initiative)", sector: "Retail", model: "B2C", note: "Urban households and young adults seeking useful affordable lifestyle products" },
     { name: "AKIJ Infotech (AITL)", sector: "IT & Services", model: "B2B", note: "Enterprises requiring managed technology, infrastructure or integration within service capabilities" },
     { name: "Bandhan / Media & PR", sector: "Media & PR", model: "B2B", note: "Organizations with defined communication objectives, audiences and approved campaign budgets" },
-    { name: "AKIJ Landmark", sector: "Real Estate", model: "B2C/B2B", note: "Property buyers or tenants with verified needs and realistic affordability" },
     { name: "AKIJ International / AIL", sector: "International", model: "B2B", note: "Established cross-border counterparties with repeat trade needs and compliant documentation" },
     { name: "NTL (business scope to confirm)", sector: "Other / Verify", model: "TBD", note: "Do not finalize until legal entity, products and operating model are confirmed" },
     { name: "AKIJ AAL / other unconfirmed codes", sector: "Other / Verify", model: "TBD", note: "Confirm whether separate entity, business line or duplicate of existing profile" }
