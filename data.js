@@ -1192,16 +1192,406 @@ const DASHBOARD_DATA = {
         "Confirm the ICP taxonomy and Tier 1 focus.",
         "Mandate a customer-level revenue, margin and cost-to-serve view."
       ]
+    },
+    {
+      id: "essential",
+      code: "AEL",
+      name: "Akij Essential",
+      legalName: "Akij Essential (AEL) — food commodity SBU of AKIJ Resource",
+      sector: "Food & FMCG",
+      brands: "Akij Essential — atta, maida, suji, rice, mustard oil, salt, lentil, spice, tea, shemai, puffed rice",
+      custodian: "Farisa Ruman Dana (Brand Custodian)",
+      head: "COO (SBU Head)",
+      submissionDate: "29 Nov 2026",
+      version: "v1.0",
+      docStatus: "Draft for review — 16/18 quality checks met",
+      period: "FY2026-27",
+      sourceDoc: "Akij Essential ICP.docx",
+      revenueBasis: "Secondary sales (Jan–May 2026 actual, annualised)",
+      revenueActual: "BDT 112.79 Cr secondary (Jan–May 2026)",
+      revenueTarget: "BDT 300.0 Cr (Est., FY27)",
+      revenueNote: "Annualised run-rate BDT 270.7 Cr + 10.8% growth; SBU to confirm against the approved business plan. Institutional and export ICPs are covered within this submission.",
+      dimensions: {
+        ownership: { s: 1, note: "Custodian named and signed, version history v0.9→v1.0, date and status; reviewers and approvers still to sign." },
+        register: { s: 1, note: "Six ICPs (2 B2C, 2 channel B2B, 2 demand B2B), coded AEL-ICP-01..06; channel ICPs excluded to prevent double count." },
+        depth: { s: 1, note: "Full 19-subsection cards with demographics, psychographics, behaviour, needs and decision journey." },
+        sizing: { s: 0.5, note: "SOM = 270.7 Cr actual / 300 Cr target; TAM/SAM deliberately left [Evidence required] rather than estimated." },
+        revenue: { s: 1, note: "BDT 300 Cr split 46/36/10/8 across revenue ICPs; product × ICP matrix reconciles to the total." },
+        economics: { s: 0.5, note: "Offer ROI and a 16% (Est.) margin shown; cost-to-serve and profitability by ICP are P0 gaps." },
+        evidence: { s: 1, note: "Heatmap (142,139 outlets, 349 distributors, 58,622 transactions), dated sources and a traceability matrix." },
+        prioritisation: { s: 1, note: "Mandatory gates, Fit and Attractiveness scored separately, anti-ICP defined." },
+        execution: { s: 1, note: "12 gaps and 12 initiatives with owners, dates, budgets and RACI; 90-day plan and governance cadence." },
+        validation: { s: 0.5, note: "16 of 18 quality checks met; consumer research and cost-to-serve open; sign-off pending." }
+      },
+      icps: [
+        { code: "AEL-ICP-01", name: "Shathi — the Custodian of the Family Table", type: "B2C", tier: 1, tierLabel: "Tier 1 - Invest & Defend", segment: "0.90M households (Est.)", revenue: "BDT 138.0 Cr", share: "46%", growth: "+15.9% (BDT 119.1 → 138.0 Cr)", hero: "Chinigura 1kg; Mustard Oil 1L; Atta 2kg; Spice 100g; Tea 400g", offer: "Recipe-led sampling + 3% festive trade offer", evidence: "Strong" },
+        { code: "AEL-ICP-02", name: "Rahima — the Rural Kitchen Manager", type: "B2C", tier: 2, tierLabel: "Tier 2 - Build Capability", segment: "0.90M households (Est.)", revenue: "BDT 108.0 Cr", share: "36%", growth: "+7%", hero: "Atta 2kg; Mustard Oil 1L; Salt 1kg; Table Rice 5kg", offer: "Essential Corner atta + oil + salt bundle", evidence: "Strong" },
+        { code: "AEL-ICP-03", name: "Rafiq Bhai — the Neighbourhood Grocer", type: "B2B (channel)", tier: 2, tierLabel: "Tier 2 - Build Capability", segment: "142,139 outlets", revenue: "Channel (influenced)", share: "—", growth: "Convert 10,000 passive outlets", hero: "Atta 2kg; Chinigura 1kg; Mustard Oil 1L", offer: "POS kit + visibility index + referral code", evidence: "Strong" },
+        { code: "AEL-ICP-04", name: "Hasan Traders — the Growth Distributor", type: "B2B (channel)", tier: 1, tierLabel: "Tier 1 - Invest & Defend", segment: "349 active + 771 lapsed", revenue: "Channel (invoiced)", share: "—", growth: "Recover 63 passive + 34 at-risk", hero: "Full basket (flour, Chinigura, oil = 77% of route revenue)", offer: "Growth League + volume slab + recovery squad", evidence: "Strong" },
+        { code: "AEL-ICP-05", name: "Chef Nusrat — the Institutional Buyer", type: "B2B", tier: 3, tierLabel: "Tier 3 - Serve Efficiently", segment: "16,800 accounts (Est.)", revenue: "BDT 30.0 Cr", share: "10%", growth: "+23%", hero: "Table Rice 25kg; Atta 50kg; Mustard Oil 5L", offer: "Volume slab + 30-day credit + menu tasting", evidence: "Moderate" },
+        { code: "AEL-ICP-06", name: "Karim — the Diaspora & Export Buyer", type: "B2B", tier: 3, tierLabel: "Tier 3 - Serve Efficiently", segment: "60 buyers (Est.)", revenue: "BDT 24.0 Cr", share: "8%", growth: "+196% (from small base)", hero: "Chinigura; Premium Basmati; Spice", offer: "Agent commission + certification pack", evidence: "Moderate" }
+      ],
+      strengths: [
+        "Revenue ICPs sum exactly to 100% of the BDT 300 Cr target; channel ICPs are explicitly excluded to prevent double counting.",
+        "Rigorous evidence discipline — every estimate is labelled Est./Proposed/[Evidence required] and traced to one of six source files.",
+        "12-gap register and 12-initiative plan with owners, dates, budgets and a full RACI."
+      ],
+      gaps: [
+        { id: "AEL-G-P0-01", priority: "P0", title: "No consumer research — every B2C belief is a hypothesis", detail: "ICP-01 and ICP-02 are 82% of revenue and are scored on unmeasured beliefs; offers cannot be optimised." },
+        { id: "AEL-G-P0-02", priority: "P0", title: "Single pack architecture serves six ICPs", detail: "No small trial pack for consumers or bulk pack for institutional/export; blocks trial and institutional sales." },
+        { id: "AEL-G-P0-03", priority: "P0", title: "No cost-to-serve or offer-cost data", detail: "Profitability by ICP cannot be calculated; every margin figure is an estimate." },
+        { id: "AEL-G-P0-04", priority: "P0", title: "212 of 349 distributors passive or at-risk", detail: "11 of 28 Diamond partners off-target; the route to market is the bottleneck." },
+        { id: "AEL-G-P1-01", priority: "P1", title: "No SKU-level master data in the sales extract", detail: "Product fit is category-level only; SKU economics cannot be computed." },
+        { id: "AEL-G-P1-02", priority: "P1", title: "No channel flag in the Lifting data", detail: "ICP revenue split is modelled, not reported from source data." },
+        { id: "AEL-G-P1-03", priority: "P1", title: "No Customer 360 or unique customer identity", detail: "1,120 codes exist in history vs 349 active; 771 lapsed codes unresolved." }
+      ],
+      missing: [
+        "Consumer research (no B2C survey) and TAM/SAM",
+        "SKU-level master data and confirmed price points",
+        "Cost-to-serve and profitability by ICP",
+        "Channel flag and Customer 360",
+        "Sign-off (reviewed / validated / endorsed / approved)"
+      ],
+      evidence: [
+        "Distributor & Retailer Heatmap, Jan–May 2026 (142,139 outlets; 349 distributors; 58,622 transactions)",
+        "Brand Activation Framework 2026",
+        "ICP Profiles and Communication Matrix, Nov 2026",
+        "Digital Targeting & Affiliate Plan",
+        "Brand Personality & Mr. Essential Character Brief"
+      ],
+      nextActions: [
+        "Approve the BDT 300 Cr baseline and six-ICP framework (ICP-D-01/D-02).",
+        "Fund BDT 2.5 Cr for consumer research and the data foundation (ICP-D-04).",
+        "Launch the distributor recovery squad and two-track pack architecture (GAP-P0-02/P0-04)."
+      ]
+    },
+    {
+      id: "ispat",
+      code: "AIL",
+      name: "AKIJ Ispat",
+      legalName: "AKIJ Ispat Limited — Building Solution Cluster, AKIJ Resource",
+      sector: "Building Solutions",
+      brands: "AKIJ ISPAT (master brand); AKIJ TMT 500-grade reinforcement bar",
+      custodian: "MD. Siam Sarowar (Officer — Marketing)",
+      head: "Head of Business, AKIJ ISPAT",
+      submissionDate: "29 Nov 2026",
+      version: "v1.0",
+      docStatus: "Draft — submitted for MD review",
+      period: "FY 2026-27 (baseline FY 2025-26)",
+      sourceDoc: "Akij Ispat_ICP_Template.docx",
+      revenueBasis: "BDT Cr (FY27 target)",
+      revenueActual: "BDT 1,000 Cr (FY25-26, +11% Est.)",
+      revenueTarget: "BDT 1,200 Cr (+20%)",
+      revenueNote: "Gross margin 21% (Est.); ~9% value share, No.4 in Bangladesh. 5 ICPs cover 100% of the target.",
+      dimensions: {
+        ownership: { s: 1, note: "Custodian named, version history v0.1→v1.0, date and status; sign-off pending." },
+        register: { s: 1, note: "Five ICPs (4 B2B, 1 B2C), coded AIL-ICP-01..05; 100% revenue coverage and mutually exclusive." },
+        depth: { s: 1, note: "Full cards with firmographics, DMU, psychometrics and product fit." },
+        sizing: { s: 1, note: "TAM BDT 42,000 Cr, SAM 9,500 Cr, SOM 1,200 Cr; 8–9% CAGR with dated sources." },
+        revenue: { s: 1, note: "BDT 1,200 Cr split 45/27/7/17/4 and reconciled to the SBU target." },
+        economics: { s: 0.5, note: "21% gross margin (Est.) and offer ROI shown; cost-to-serve by ICP is a P0 gap." },
+        evidence: { s: 1, note: "Sales MIS FY25-26, DMS territory model, BBS/industry data; verification status applied." },
+        prioritisation: { s: 1, note: "Fit and Attractiveness scored, mandatory gates, anti-ICP defined." },
+        execution: { s: 1, note: "3 P0 + 3 P1 gaps and action plan with owners, dates, budgets and KPIs." },
+        validation: { s: 0.5, note: "23 of 25 checklist items met; cross-SBU discussion not minuted; sign-off pending." }
+      },
+      icps: [
+        { code: "AIL-ICP-01", name: "Authorised Dealer / Distributor", type: "B2B", tier: 1, tierLabel: "Tier 1 - Invest & Defend", segment: "250 dealers", revenue: "BDT 540 Cr", share: "45%", growth: "+20%", hero: "10 mm, 12 mm TMT", offer: "3% slab rebate + 48-hour delivery", evidence: "Strong" },
+        { code: "AIL-ICP-02", name: "Retail Shop Owner", type: "B2B", tier: 1, tierLabel: "Tier 1 - Invest & Defend", segment: "1,500 counters", revenue: "BDT 324 Cr", share: "27%", growth: "+20%", hero: "8 mm, 10 mm TMT", offer: "2.5% rebate + 5 pc pack", evidence: "Strong" },
+        { code: "AIL-ICP-03", name: "Structural Engineer / Consultant", type: "B2B", tier: 2, tierLabel: "Tier 2 - Build Capability", segment: "60 firms", revenue: "BDT 84 Cr", share: "7%", growth: "+40%", hero: "12–20 mm TMT", offer: "Spec Hub + technical dossier", evidence: "Moderate" },
+        { code: "AIL-ICP-04", name: "RCC Building Contractor", type: "B2B", tier: 2, tierLabel: "Tier 2 - Build Capability", segment: "150 contractors", revenue: "BDT 204 Cr", share: "17%", growth: "+20%", hero: "16 mm, 20 mm TMT", offer: "2.5% slab + committed delivery slot", evidence: "Moderate" },
+        { code: "AIL-ICP-05", name: "Individual Home Builder", type: "B2C", tier: 3, tierLabel: "Tier 3 - Serve Efficiently", segment: "3.5M households/yr", revenue: "BDT 48 Cr", share: "4%", growth: "+10%", hero: "10 mm, 12 mm Ghor Pack", offer: "IHB education + small pack", evidence: "Moderate" }
+      ],
+      strengths: [
+        "Five ICPs reconcile exactly to the BDT 1,200 Cr target with a clear 45/27/7/17/4 split.",
+        "Full market sizing (TAM/SAM/SOM) with dated sources and a stated ~9% value share.",
+        "Margin-floor policy proposed (18/15/20/18/14%) with a 3 P0 + 3 P1 gap register."
+      ],
+      gaps: [
+        { id: "AIL-G-P0-01", priority: "P0", title: "No unique customer identity across systems", detail: "Dealer, retailer and contractor records are not joined; ICP revenue and cost-to-serve stay estimates." },
+        { id: "AIL-G-P0-02", priority: "P0", title: "No cost-to-serve by ICP", detail: "Logistics, trade spend and credit cost are not allocated to customer groups." },
+        { id: "AIL-G-P0-03", priority: "P0", title: "No ICP tagging in the DMS", detail: "Sales are not attributed to ICPs at source, so targeting cannot be measured." },
+        { id: "AIL-G-P1-01", priority: "P1", title: "Spec Hub not built for engineers", detail: "No digital technical dossier or specification library for ICP-03." },
+        { id: "AIL-G-P1-02", priority: "P1", title: "No committed delivery-slot capability", detail: "Contractors require a slab-day fleet that is not yet operational." },
+        { id: "AIL-G-P1-03", priority: "P1", title: "No small-lot (5/10 pc) pack", detail: "Single-house builders cannot buy at an accessible pack size." }
+      ],
+      missing: [
+        "Sign-off (Sales Head review and SBU Head endorsement)",
+        "Cost-to-serve and contribution by ICP",
+        "DMS ICP-tagging module",
+        "Minuted cross-SBU discussion with Cement / Enovar"
+      ],
+      evidence: [
+        "Sales MIS FY25-26",
+        "DMS territory model",
+        "BBS and industry estimates",
+        "Competitor benchmarks (BSRM, AKS, KSRM)"
+      ],
+      nextActions: [
+        "Approve the 5-ICP framework and Tier 1 focus (ICP-D-01).",
+        "Approve the BDT 32.5 Cr offer budget and margin-floor policy (ICP-D-02/D-03).",
+        "Configure the DMS dealer-portal and ICP-tagging module (ICP-D-04)."
+      ]
+    },
+    {
+      id: "cement",
+      code: "CEM",
+      name: "Akij Cement",
+      legalName: "Akij Cement Company Ltd. (ACCL)",
+      sector: "Building Solutions",
+      brands: "Akij Cement (42.5N PCC, 52.5N PC)",
+      custodian: "Md. Nasim Uddin Mohammed Rizwan Abedin Rakib Chowdhury",
+      head: "Asadul Haque Sufyani",
+      submissionDate: "29 Nov 2026",
+      version: "v1.0",
+      docStatus: "Draft (compiled from source files S1–S7)",
+      period: "FY 2025-26 (roll forward to FY 2026-27)",
+      sourceDoc: "ACCL ICP Template.docx",
+      revenueBasis: "Volume (bags / MT); BDT target [Evidence required]",
+      revenueActual: "[Evidence required] (FY24-25 volume −13.4% Est.)",
+      revenueTarget: "43.92M bags / 2.196M MT (+25.5%); BDT [Evidence required]",
+      revenueNote: "Enterprise (ICP-01) Est. BDT 2,026.90 Cr at Jan-26 landing price; the official BDT target was not supplied.",
+      dimensions: {
+        ownership: { s: 0.5, note: "Custodian and SBU Head named, v1.0; the sign-off table is entirely blank." },
+        register: { s: 1, note: "Six ICPs (1 B2C, 5 B2B), coded CEM-ICP-01..06; ICP-01 + ICP-06 = 100% of billed volume." },
+        depth: { s: 0.5, note: "Cards present but psychometrics unvalidated and IHB demographics partly [Evidence required]." },
+        sizing: { s: 0, note: "TAM/SAM/SOM, market share and competitors all [Evidence required]." },
+        revenue: { s: 0.5, note: "Volume target present; BDT target and ICP allocation [Evidence required]." },
+        economics: { s: 0, note: "Gross margin, contribution and cost-to-serve [Evidence required]." },
+        evidence: { s: 0.5, note: "Strong internal sales data (S7) but #REF!/#N/A in KPI sheets and no research." },
+        prioritisation: { s: 0.5, note: "Tiers Proposed from Digital Plan priorities; Section 5 scores [Evidence required]." },
+        execution: { s: 0.5, note: "Eight-gap register with priorities but owners and budgets [Evidence required]." },
+        validation: { s: 0, note: "Quality checklist has 6 No/Partly; sign-off blank and not endorsed." }
+      },
+      icps: [
+        { code: "CEM-ICP-01", name: "Dealer / Distributor", type: "B2B", tier: 3, tierLabel: "Tier 3 - proposed (unscored)", segment: "577 billed (Jan-26); 2,840 in master", revenue: "Est. BDT 2,026.90 Cr", share: "88.0% (volume)", growth: "+23.5%", hero: "42.5N PCC / 52.5N PC, 50kg", offer: "Distributor + trade commission (avg BDT 41.94/bag)", evidence: "Moderate" },
+        { code: "CEM-ICP-02", name: "Retailer", type: "B2B", tier: 2, tierLabel: "Tier 2 - proposed (unscored)", segment: "15,369 mapped", revenue: "Billed via ICP-01", share: "—", growth: "5,000+ active target", hero: "42.5N PCC", offer: "Retail margin + POSM", evidence: "Moderate" },
+        { code: "CEM-ICP-03", name: "Engineer / Consultant", type: "B2B (specifier)", tier: 1, tierLabel: "Tier 1 - proposed (unscored)", segment: "[Evidence required]", revenue: "Influenced", share: "—", growth: "—", hero: "42.5N / 52.5N", offer: "Seminars, webinars, recognition", evidence: "Limited" },
+        { code: "CEM-ICP-04", name: "Contractor (incl. masons)", type: "B2B", tier: 2, tierLabel: "Tier 2 - proposed (unscored)", segment: "[Evidence required]", revenue: "Billed via ICP-01", share: "—", growth: "—", hero: "42.5N PCC", offer: "Mason training, site demos", evidence: "Limited" },
+        { code: "CEM-ICP-05", name: "Individual Home Builder", type: "B2C", tier: 1, tierLabel: "Tier 1 - proposed (unscored)", segment: "[Evidence required]", revenue: "Billed via ICP-01", share: "—", growth: "—", hero: "42.5N PCC / 52.5N PC, 50kg", offer: "IHB education programme", evidence: "Limited" },
+        { code: "CEM-ICP-06", name: "Corporate Project / Developer", type: "B2B", tier: 3, tierLabel: "Tier 3 - proposed (unscored)", segment: "13.55% (Jan-26 volume)", revenue: "12.0% (FY25-26 volume)", share: "12.0%", growth: "+43.0%", hero: "42.5N / 52.5N bulk", offer: "Project supply", evidence: "Moderate" }
+      ],
+      strengths: [
+        "Six-ICP register with ICP-01 + ICP-06 correctly identified as the two billing channels (100% of volume).",
+        "Detailed internal sales data (577 customers, 15,369 retailers, Jan-26 billed volumes by area).",
+        "Honest use of [Evidence required] — no gaps filled with guesses."
+      ],
+      gaps: [
+        { id: "CEM-G-P0-01", priority: "P0", title: "No contribution by ICP visible", detail: "Product, sales and credit cost are not linked to customer, so profitability is unknown." },
+        { id: "CEM-G-P0-02", priority: "P0", title: "No SKU-level sales split", detail: "Portfolio lists only two grades; hero SKUs and price points are [Evidence required]." },
+        { id: "CEM-G-P0-03", priority: "P0", title: "No research-based market size, share or psychometrics", detail: "TAM/SAM/SOM, share and competitors are [Evidence required]; profiles are qualitative." },
+        { id: "CEM-G-P1-01", priority: "P1", title: "#REF!/#N/A errors in the KPI pack", detail: "Summary sheets carry broken Excel links; reliable reporting is blocked." },
+        { id: "CEM-G-P1-02", priority: "P1", title: "Receivables outside policy", detail: "Weak collection and overdue customers flagged in the Nov-25 Why & Action Plan." },
+        { id: "CEM-G-P1-03", priority: "P1", title: "No lead system for the 20,000+ lead target", detail: "The IHB lead engine does not exist yet." }
+      ],
+      missing: [
+        "Official BDT revenue target and ICP allocation",
+        "Gross margin and cost-to-serve by ICP",
+        "TAM/SAM/SOM and market share",
+        "Prioritisation (Section 5) scores",
+        "Sign-off (all roles blank)"
+      ],
+      evidence: [
+        "Sales MIS (S7), Jan-26 billed volumes by area",
+        "Digital Affiliate Plan (S3)",
+        "Brand and activation files (S1–S6)"
+      ],
+      nextActions: [
+        "Confirm the BDT revenue basis and the FY 2026-27 target (CEM-ICP-D-03).",
+        "Commission market and customer research for TAM, share and psychometrics (CEM-ICP-D-05).",
+        "Link ERP cost and commission to customer for monthly contribution by ICP."
+      ]
+    },
+    {
+      id: "automobile",
+      code: "AMO",
+      name: "Akij Automobile",
+      legalName: "AKIJ Automobile Ltd.",
+      sector: "Automotive & Engineering",
+      brands: "Aolong; Birla; Sanny Forklift",
+      custodian: "AYM Mushfiqur Rahman",
+      head: "Md. Ehtesamul Haque",
+      submissionDate: "29 Nov 2026",
+      version: "v1.0",
+      docStatus: "Submitted — template fields not completed",
+      period: "FY 2026-27 (not stated in document)",
+      sourceDoc: "AKIJ_Resource_ICP_Template_AKIJ_AUTOMOBILE_filled.docx",
+      revenueBasis: "Not provided",
+      revenueActual: "Not provided",
+      revenueTarget: "Not provided",
+      revenueNote: "Template submitted with only the header fields and market-level risk notes completed; no ICPs, revenue or scoring.",
+      dimensions: {
+        ownership: { s: 0.5, note: "Custodian and SBU Head named, v1.0 and date; period placeholder and every other field unfilled." },
+        register: { s: 0, note: "No ICPs defined — the ICP register is a blank template." },
+        depth: { s: 0, note: "No profile cards completed." },
+        sizing: { s: 0, note: "No market sizing." },
+        revenue: { s: 0, note: "No revenue target." },
+        economics: { s: 0, note: "No economics." },
+        evidence: { s: 0, note: "No data beyond market-level risk notes." },
+        prioritisation: { s: 0, note: "No scoring." },
+        execution: { s: 0, note: "No gap register or action plan." },
+        validation: { s: 0, note: "No checklist completed and no sign-off." }
+      },
+      icps: [],
+      strengths: [
+        "Submission is on the Group ICP template with custodian and SBU head identified."
+      ],
+      gaps: [
+        { id: "AMO-G-P0-01", priority: "P0", title: "No ICPs, revenue or scoring completed", detail: "The template was returned with only the header and market-level risk notes filled; the entire ICP register, profile cards, revenue plan, scoring and gap register are empty." }
+      ],
+      missing: [
+        "ICP register and profile cards",
+        "Revenue target and ICP allocation",
+        "Market sizing and customer data",
+        "Fit / Attractiveness scoring and tiers",
+        "Gap register, action plan and sign-off"
+      ],
+      evidence: [
+        "SBU Brand Activation Tracker (business review completed)"
+      ],
+      nextActions: [
+        "Complete the ICP template with 3–6 ICPs, a revenue plan and scoring before re-submission."
+      ]
+    },
+    {
+      id: "benzol",
+      code: "BNZ",
+      name: "Benzol Lubricants",
+      legalName: "AKIJ Automobile — Benzol Lubricants (AKIJ Resource retail division)",
+      sector: "Automotive & Engineering",
+      brands: "Benzol (engine oils, gear oils, transmission fluids)",
+      custodian: "Md. Istiack Rashid (Brand Custodian)",
+      head: "Ehtesamul Haque (Business Head)",
+      submissionDate: "29 Nov 2026",
+      version: "v1.0",
+      docStatus: "Submitted — Business Review complete; financials pending",
+      period: "FY 2026-27",
+      sourceDoc: "AKIJ_Resource_ICP_Template_BENZOL.docx",
+      revenueBasis: "Not provided (e-store + trade / fleet routes)",
+      revenueActual: "[Evidence required]",
+      revenueTarget: "[Evidence required]",
+      revenueNote: "Proposed ICP split 30/25/45; the FY27 SBU target is not in the tracker.",
+      dimensions: {
+        ownership: { s: 0.5, note: "Custodian named (two names inconsistent), SBU Head and endorser named; sign-off pending." },
+        register: { s: 1, note: "Three ICPs (2 B2C, 1 B2B), coded BNZ-ICP-01..03 and tiered." },
+        depth: { s: 1, note: "Three full cards with demographics, firmographics and psychographic hypotheses." },
+        sizing: { s: 0.5, note: "TAM/SAM from dated public sources (Mordor); SOM [Evidence required]." },
+        revenue: { s: 0, note: "No FY27 target or ICP revenue; only a proposed percentage split." },
+        economics: { s: 0, note: "No margin, cost-to-serve or offer cost." },
+        evidence: { s: 0.5, note: "Strong dated public-source citations; zero internal financial data." },
+        prioritisation: { s: 1, note: "Fit and Attractiveness scored (2.85–3.80 / 3.55–3.95); tiers assigned." },
+        execution: { s: 0.5, note: "Seven-gap register and action plan with owners/dates; budgets [Evidence required]." },
+        validation: { s: 0.5, note: "Checklist run (19 Yes, 4 Partly, 2 No); document review and sign-off pending." }
+      },
+      icps: [
+        { code: "BNZ-ICP-01", name: "Motorcycle Rider", type: "B2C", tier: 2, tierLabel: "Tier 2 - Build Capability", segment: "5.1M registered motorcycles", revenue: "30% (proposed)", share: "30%", growth: "+10.3% registrations (2025)", hero: "Benzol 10W-40 semi-synthetic (1L / 1.3L)", offer: "Free delivery on 1L bottles", evidence: "Limited" },
+        { code: "BNZ-ICP-02", name: "Car & SUV Owner", type: "B2C", tier: 2, tierLabel: "Tier 2 - Build Capability", segment: "[Evidence required]", revenue: "25% (proposed)", share: "25%", growth: "[Evidence required]", hero: "5W-30 / 0W-20 fully synthetic (4L / 5L)", offer: "Free T-shirt per 4L can", evidence: "Limited" },
+        { code: "BNZ-ICP-03", name: "Fleet & Transport Operator", type: "B2B", tier: 1, tierLabel: "Tier 1 - Invest & Defend", segment: "[Evidence required]", revenue: "45% (proposed)", share: "45%", growth: "[Evidence required]", hero: "SHPD Fleet Turbo 15W-40; HD Fleet 20W-50", offer: "Volume-slab pricing on 20L/drum + credit", evidence: "Limited" }
+      ],
+      strengths: [
+        "Three clearly-scoped ICPs with hero SKUs, e-store prices and a tiered focus (fleet-first).",
+        "Market sizing and trends from dated public sources with diverging estimates stated.",
+        "Fit and Attractiveness scored separately with a 7-gap register and 3 MD decisions."
+      ],
+      gaps: [
+        { id: "BNZ-G-P0-01", priority: "P0", title: "No internal revenue, margin or share baseline", detail: "FY27 target, revenue and gross margin are [Evidence required]; nothing can be baselined." },
+        { id: "BNZ-G-P0-02", priority: "P0", title: "No SKU-level price, volume or offer-cost data", detail: "Offer ROI cannot be computed without pricing and volume extracts." },
+        { id: "BNZ-G-P1-01", priority: "P1", title: "No customer database or channel split", detail: "Distributor, workshop and outlet counts are not available." },
+        { id: "BNZ-G-P1-02", priority: "P1", title: "Buyer motivations unvalidated", detail: "No survey or FGD has been run; all psychographics are Proposed hypotheses." },
+        { id: "BNZ-G-P1-03", priority: "P1", title: "Fleet credit policy and margin floors not set", detail: "The Tier 1 ICP requires credit and a margin floor that Finance has not set." },
+        { id: "BNZ-G-P1-04", priority: "P1", title: "Brand confusion with similarly-named BIZOL listings", detail: "The relationship to BIZOL-branded imports is [Evidence required]." }
+      ],
+      missing: [
+        "FY 2026-27 revenue target and ICP allocation",
+        "Gross margin, cost-to-serve and offer ROI",
+        "SOM and channel split",
+        "Customer database / DMS / e-store extracts",
+        "Formal sign-off"
+      ],
+      evidence: [
+        "Mordor Intelligence (2026); ReportCubes; Verified Market Research",
+        "BRTA registration data via Bonik Barta / Prothom Alo",
+        "The Daily Star (market and counterfeit context)",
+        "AKIJ e-store catalogue (12 lubricant listings)"
+      ],
+      nextActions: [
+        "Release Sales MIS / DMS / e-store extracts for the baseline (BNZ-ICP-D-02).",
+        "Approve BNZ-ICP-03 (Fleet) as the Tier 1 focus (BNZ-ICP-D-01).",
+        "Launch the authenticity / anti-counterfeit programme (BNZ-ICP-D-03)."
+      ]
+    },
+    {
+      id: "ibos",
+      code: "IBOS",
+      name: "AKIJ iBOS",
+      legalName: "iBOS Limited",
+      sector: "IT & Services",
+      brands: "Managerium; PeopleDesk; PrimeVAT; Travilo",
+      custodian: "Syed Muhammad Hussain Mubasshir (Head of Marketing)",
+      head: "SK Md Jayed Bin Rashid",
+      submissionDate: "29 Nov 2026",
+      version: "v1.1",
+      docStatus: "Draft for validation and management review",
+      period: "FY 2026-27",
+      sourceDoc: "AKIJ_iBOS_ICPs.docx",
+      revenueBasis: "Not provided (B2B software)",
+      revenueActual: "[Evidence required]",
+      revenueTarget: "[Evidence required]",
+      revenueNote: "No live financial or customer figures supplied; product facts come from the iBOS knowledge base.",
+      dimensions: {
+        ownership: { s: 0.5, note: "Custodian and SBU Head named, v1.1; Head of Sales and MD [Evidence required]; sign-off pending." },
+        register: { s: 0.5, note: "Four coded B2B product ICPs (IBOS-ICP-01..04); tiers and revenue coverage deferred." },
+        depth: { s: 1, note: "Four complete 19-part cards with firmographics, DMU and product fit." },
+        sizing: { s: 0, note: "No market sizing (segment sizes [Evidence required])." },
+        revenue: { s: 0, note: "No revenue target or ICP allocation." },
+        economics: { s: 0, note: "No contribution or cost model." },
+        evidence: { s: 0.5, note: "Product facts evidenced from the iBOS KB (K01–K24); no customer or financial data." },
+        prioritisation: { s: 0.5, note: "Fit/Attractiveness framework and product-fit scores present; tiers deferred (unscored)." },
+        execution: { s: 0.5, note: "Six-gap register (1 P0, 5 P1) with owners and acceptance criteria; costing [Evidence required]." },
+        validation: { s: 0.5, note: "Checklist honestly completed (7 No); validation plan exists; sign-off pending." }
+      },
+      icps: [
+        { code: "IBOS-ICP-01", name: "Growing Business Owner", type: "B2B", tier: "pending", tierLabel: "Tier — validate (pending)", segment: "[Evidence required]", revenue: "[Evidence required]", share: "—", growth: "[Evidence required]", hero: "Managerium Core + industry scope", offer: "Scoped workflow demo", evidence: "Moderate" },
+        { code: "IBOS-ICP-02", name: "HR Leader (reliable payroll)", type: "B2B", tier: "pending", tierLabel: "Tier — validate (pending)", segment: "[Evidence required]", revenue: "[Evidence required]", share: "—", growth: "[Evidence required]", hero: "PeopleDesk attendance-to-payroll", offer: "Scoped workflow demo", evidence: "Moderate" },
+        { code: "IBOS-ICP-03", name: "VAT Lead (reconciled records)", type: "B2B", tier: "pending", tierLabel: "Tier — validate (pending)", segment: "[Evidence required]", revenue: "[Evidence required]", share: "—", growth: "[Evidence required]", hero: "PrimeVAT records / Mushak", offer: "Scoped workflow demo", evidence: "Moderate" },
+        { code: "IBOS-ICP-04", name: "Agency Owner (flight distribution)", type: "B2B", tier: "pending", tierLabel: "Tier — validate (pending)", segment: "[Evidence required]", revenue: "[Evidence required]", share: "—", growth: "[Evidence required]", hero: "Travilo flight + partner finance", offer: "Scoped workflow demo", evidence: "Moderate" }
+      ],
+      strengths: [
+        "Four complete product-level cards with firmographics, DMU and scoped product-fit scores.",
+        "Honest evidence discipline — KB product facts (K01–K24) are separated from buyer hypotheses and unknown operations.",
+        "Six-gap validation register (1 P0, 5 P1) with owners and acceptance criteria."
+      ],
+      gaps: [
+        { id: "IBOS-G-P0-01", priority: "P0", title: "No approved commercial / package source", detail: "Travilo commercial descriptions conflict and price sheets are superseded." },
+        { id: "IBOS-G-P1-01", priority: "P1", title: "No contribution or affordable-offer baseline", detail: "No current cost/revenue baseline supplied; profitability cannot be validated." },
+        { id: "IBOS-G-P1-02", priority: "P1", title: "Buyer motivations and DMU unvalidated", detail: "Profiles are product/market synthesis with no customer interviews." },
+        { id: "IBOS-G-P1-03", priority: "P1", title: "No de-duplicated account / Customer 360", detail: "Cross-system join is not demonstrated; double-count and context loss risk." },
+        { id: "IBOS-G-P1-04", priority: "P1", title: "Buyer-specific product acceptance not proven", detail: "KB existence does not prove required deal fit." },
+        { id: "IBOS-G-P1-05", priority: "P1", title: "No approved baseline or ICP reporting", detail: "ICP tags and reporting are not validated; target and tier cannot be confirmed." }
+      ],
+      missing: [
+        "Approved FY target and ICP revenue allocation",
+        "Contribution after cost-to-serve",
+        "Market sizing and validated buyer research",
+        "Prioritisation scores and tiers",
+        "Sign-off (Sales validation and MD approval)"
+      ],
+      evidence: [
+        "iBOS knowledge base (K01–K24), dated",
+        "Product catalogue and feature documentation"
+      ],
+      nextActions: [
+        "Approve the validation scope and four-card pilot (IBOS-ICP-D-01).",
+        "Reconcile package/commercial terms into one controlled quote sheet (IBOS-ICP-D-02).",
+        "Approve the contribution method and dated baseline (IBOS-ICP-D-03)."
+      ]
     }
   ],
 
   pending: [
-    { name: "AKIJ Cement", sector: "Building Solutions", model: "B2B2C", note: "Active cement dealers with reliable sell-through in construction catchments" },
-    { name: "AKIJ Ispat", sector: "Building Solutions", model: "B2B2C", note: "Steel stockists and contractors with recurring compliant rebar demand" },
     { name: "AKIJ Successors / Stone Chips", sector: "Building Solutions", model: "B2B", note: "RMC plants, contractors and aggregate traders with predictable bulk lifting" },
     { name: "AKIJ Asphalt", sector: "Construction", model: "B2B", note: "Road contractors with awarded jobs and defined paving schedule" },
     { name: "AKIJ Bitumen", sector: "Construction", model: "B2B", note: "Road contractors, asphalt plants and approved bulk distributors" },
-    { name: "AKIJ Essentials - Manufacturing", sector: "Food & FMCG", model: "B2B2C", note: "Value-conscious households buying staples repeatedly through high-throughput retail outlets" },
     { name: "AKIJ Essentials - Trading / Institutional", sector: "Food & FMCG", model: "B2B", note: "Food processors, caterers, institutions and wholesalers with regular bulk requirements" },
     { name: "AKIJ Food & Beverage / ACL", sector: "Food & FMCG", model: "B2B2C", note: "Frequent category buyers at outlets with measurable consumer off-take" },
     { name: "AKIJ Essential Export", sector: "Food & FMCG", model: "B2B", note: "Licensed importers/distributors with established ethnic-food or mainstream grocery coverage" },
@@ -1213,15 +1603,12 @@ const DASHBOARD_DATA = {
     { name: "AKIJ Commodities - industrial trading", sector: "Trading", model: "B2B", note: "Manufacturers with predictable raw material demand and approved procurement budgets" },
     { name: "Bongo Traders - Coal", sector: "Trading", model: "B2B", note: "Permitted industrial fuel users with recurring consumption and suitable handling facilities" },
     { name: "DTL - Fertilizer", sector: "Trading", model: "B2B2C", note: "Licensed fertilizer dealers with established farmer catchments and seasonal demand" },
-    { name: "AKIJ Automotive / AASL Tyre", sector: "Automotive & Engineering", model: "B2B2C", note: "High-turnover tyre dealers and fleet operators with recurring replacement cycles" },
-    { name: "AKIJ / BENZOL Lubricants (ABSL)", sector: "Automotive & Engineering", model: "B2B2C", note: "Workshops, fleet operators and industrial users with frequent oil-change demand" },
     { name: "AKIJ Poly Fibre", sector: "Packaging", model: "B2B", note: "Cement, feed, rice and industrial processors consuming bags at recurring scale" },
     { name: "AKIJ Shipping Line", sector: "Logistics & Travel", model: "B2B", note: "Commodity importers/exporters and charterers with repeat cargo and viable lanes" },
     { name: "AKIJ Logistics (ALL)", sector: "Logistics & Travel", model: "B2B", note: "Manufacturers and traders with recurring predictable freight/storage demand" },
     { name: "AKIJ Inland Transportation / lighterage", sector: "Logistics & Travel", model: "B2B", note: "Bulk importers and industrial receivers requiring repeat inland cargo movement" },
     { name: "AMoveX", sector: "Logistics & Travel", model: "B2B/B2C", note: "Repeat transport or mobility service users with predictable usage, subject to actual offering" },
     { name: "AKIJ Lifestyle / variety retail (Daiso initiative)", sector: "Retail", model: "B2C", note: "Urban households and young adults seeking useful affordable lifestyle products" },
-    { name: "AKIJ iBOS", sector: "IT & Services", model: "B2B", note: "Mid-sized and large enterprises with defined ERP/digital workflow problems and implementation readiness" },
     { name: "AKIJ Infotech (AITL)", sector: "IT & Services", model: "B2B", note: "Enterprises requiring managed technology, infrastructure or integration within service capabilities" },
     { name: "Bandhan / Media & PR", sector: "Media & PR", model: "B2B", note: "Organizations with defined communication objectives, audiences and approved campaign budgets" },
     { name: "AKIJ Landmark", sector: "Real Estate", model: "B2C/B2B", note: "Property buyers or tenants with verified needs and realistic affordability" },
@@ -1234,7 +1621,7 @@ const DASHBOARD_DATA = {
     {
       tag: "Revenue",
       title: "Revenue discipline is the biggest divide",
-      body: "Three SBUs cannot state a FY27 target by ICP, and ORCA has two conflicting targets. The others reconcile to a budget or ABP - that is the difference between a plan and a profile."
+      body: "Seven of fifteen SBUs cannot state a FY27 target by ICP (BPL, Mediplex, Readymix, ACCL, Automobile, Benzol and iBOS), and ORCA carries two conflicting targets. The rest reconcile to a budget, ABP or run-rate - the difference between a plan and a profile."
     },
     {
       tag: "Economics",
@@ -1244,12 +1631,12 @@ const DASHBOARD_DATA = {
     {
       tag: "Evidence",
       title: "Evidence quality varies more than document length",
-      body: "Mediplex is only 45% complete but has the strongest dated public-source trail. BPL has 672 [Evidence required] markers. Length is not the same as proof."
+      body: "Akij Essential and Ispat anchor their cards in dated internal data, while Benzol and Mediplex rely on dated public sources. BPL carries 672 [Evidence required] markers and Automobile returned a blank template. Length is not the same as proof."
     },
     {
       tag: "Scoring",
       title: "Scoring is not a proxy for readiness",
-      body: "Readymix proposes five Tier 1 ICPs against a completely blank scorecard. AIR scores every ICP and concludes that none is Tier 1 today. The second is more useful to a decision-maker."
+      body: "Readymix proposes five Tier 1 ICPs against a blank scorecard, while iBOS honestly defers scoring rather than inventing numbers. AIR scores every ICP and concludes none is Tier 1 today - the more decision-useful answer."
     }
   ]
 };
