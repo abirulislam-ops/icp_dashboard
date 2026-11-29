@@ -613,9 +613,7 @@
   }
 
   function isSkippedSection(text) {
-    return /^11\.\s+ICP Gap Register/i.test(text) ||
-           /^12\.\s+ICP Action Plan/i.test(text) ||
-           /^13\.\s+Quality Checklist/i.test(text);
+    return false; // full document: include Gap Register, Action Plan, Quality Checklist (template sections 11–13)
   }
 
   function sectionKey(title) {
@@ -639,6 +637,24 @@
     return "file";
   }
 
+  function shortTitle(title) {
+    return title.replace(/^\d+\.\s*/, "");
+  }
+
+  function renderKvTable(blocks) {
+    var rows = blocks.map(function (b) {
+      if (b.t === "h") return '<tr class="kv-head"><td colspan="2"><strong>' + esc(b.text) + '</strong></td></tr>';
+      var label = stripSlNo(b.label || "");
+      var vals = (b.values || []).map(function (v) { return esc(v); }).join(" ");
+      if (!label && !vals) return "";
+      if (GENERIC_TEXT_RE.test(label)) return "";
+      if (!vals) return '<tr class="kv-head"><td colspan="2"><strong>' + esc(label) + '</strong></td></tr>';
+      return '<tr><td class="kv-key">' + esc(label) + '</td><td class="kv-val">' + vals + '</td></tr>';
+    }).join("");
+    if (!rows) return "";
+    return '<div class="table-wrap"><table class="data-table kv-table"><tbody>' + rows + '</tbody></table></div>';
+  }
+
   function renderDocSections(sbu) {
     var fp = (typeof FULL_PROFILES !== "undefined" && FULL_PROFILES[sbu.code]) || null;
     if (!fp || !fp.available || !fp.blocks) return "";
@@ -649,7 +665,7 @@
 
     blocks.forEach(function (b) {
       if (!started) {
-        if (b.t === "h" && /^Executive Summary/i.test(b.text) && !/\s+\d+$/.test(b.text)) started = true;
+        if (b.t === "h" && /^Document Control/i.test(b.text) && !/\s+\d+$/.test(b.text)) started = true;
         if (!started) return;
       }
       if (b.t === "h" && b.level === 1) {
@@ -663,8 +679,7 @@
       if (cur) cur.blocks.push(b);
     });
 
-    // Deduplicate sections — a populated table of contents lists every heading
-    // again as an empty section (often with a trailing page number or range).
+    // Deduplicate sections (a populated table of contents lists every heading again).
     var byTitle = {};
     sections.forEach(function (sec) {
       var key = sectionKey(sec.title);
@@ -679,13 +694,24 @@
       return !/Table of Contents|How to Use This Template|Key Definitions|Evidence & Governance Standards/i.test(sec.title);
     });
 
-    return sections.map(function (sec) {
-      var body;
-      if (/RACI|Roles\s*&\s*Accountability/i.test(sec.title)) body = renderRaciTable(sec.blocks);
-      else if (/^4\.\s+ICP Profile Cards/i.test(sec.title)) body = renderIcpTabs(sec.blocks);
-      else body = renderDocBlocks(sec.blocks);
-      return '<section class="doc-section"><h3 class="doc-section-title">' + icon(sectionIcon(sec.title)) + esc(sec.title) + '</h3><div class="doc-section-body">' + body + '</div></section>';
+    sections.forEach(function (sec, i) { sec.id = "sbu-sec-" + i; });
+
+    var nav = '<nav class="doc-nav"><div class="doc-nav-inner">' +
+      sections.map(function (sec) {
+        return '<a href="#' + sec.id + '">' + esc(shortTitle(sec.title)) + '</a>';
+      }).join("") +
+      '</div></nav>';
+
+    var body = sections.map(function (sec) {
+      var inner;
+      if (/^Executive Summary/i.test(sec.title)) inner = execKpiCards(sbu) + renderKvTable(sec.blocks);
+      else if (/RACI|Roles\s*&\s*Accountability/i.test(sec.title)) inner = renderRaciTable(sec.blocks);
+      else if (/^4\.\s+ICP Profile Cards/i.test(sec.title)) inner = renderIcpTabs(sec.blocks);
+      else inner = renderDocBlocks(sec.blocks);
+      return '<section class="doc-section" id="' + sec.id + '"><h2 class="doc-section-title">' + esc(sec.title) + '</h2>' + inner + '</section>';
     }).join("");
+
+    return nav + body;
   }
 
   function renderDocBlocks(blocks) {
@@ -777,78 +803,58 @@
     return '<div class="icp-tabs">' + tabs + "</div>" + panels;
   }
 
+  function execKpiCards(sbu) {
+    var score = scoreOf(sbu);
+    var tier1 = sbu.icps.filter(function (icp) { return icp.tier === 1; }).length;
+    var cards = [
+      [String(sbu.icps.length), "ICPs"],
+      [String(tier1), "Tier 1 focus"],
+      [sbu.revenueTarget, "FY27 target"],
+      [sbu.revenueActual, "Last revenue"],
+      [score + "%", "Quality score"],
+      [dataScoreOf(sbu) + "%", "Data score"]
+    ];
+    return '<div class="exec-kpis">' + cards.map(function (item) {
+      return '<div class="k"><b>' + esc(item[0]) + "</b><span>" + esc(item[1]) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
   function renderSbuDetail(id) {
     var sbu = sbuById(id);
     if (!sbu) return notFound("That SBU is not in the submitted set.");
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
-
-    var icpCards = sbu.icps.length
-      ? '<div class="icp-grid">' + sbu.icps.map(icpCard).join("") + "</div>"
-      : emptyState("No ICPs defined", "This SBU has not yet defined its ideal customer profiles.");
     var docSections = renderDocSections(sbu);
     var actions = sbu.nextActions.map(function (item) {
       return '<div class="number-item">' + esc(item) + "</div>";
     }).join("");
 
-    var kpiCards = [
-      [String(sbu.icps.length), "ICPs"],
-      [String(sbu.icps.filter(function (icp) { return icp.tier === 1; }).length), "Tier 1 focus"],
-      [sbu.revenueTarget, "FY27 target"],
-      [score + "%", "Quality score"],
-      [dataScoreOf(sbu) + "%", "Data score"]
-    ].map(function (item) {
-      return '<div class="sbu-kpi"><b>' + esc(item[0]) + "</b><span>" + esc(item[1]) + "</span></div>";
-    }).join("");
+    var chips = [
+      esc(sbu.legalName),
+      esc(sbu.version) + " &middot; " + esc(sbu.docStatus),
+      "Submitted " + esc(sbu.submissionDate),
+      status.label,
+      "Internal &ndash; Restricted"
+    ].map(function (c) { return '<span class="tpl-chip">' + c + "</span>"; }).join("");
 
     return (
-      '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Back to overview</a>" +
-      '<section class="detail-hero">' +
-        '<div class="detail-identity">' +
-          '<span class="monogram">' + esc(sbu.code) + "</span>" +
-          "<div>" +
-            "<h1>" + esc(sbu.name) + "</h1>" +
-            '<p class="legal">' + esc(sbu.legalName) + " &middot; " + esc(sbu.sector) + "</p>" +
-            '<div class="detail-tags">' + (hasDataGap(sbu) ? '<span class="badge data-gap">Data Gap</span>' : "") + badgeStatus(score) + badgeType(sbu.docStatus) + '<span class="badge type">' + esc(sbu.period) + "</span></div>" +
+      '<header class="tpl-header">' +
+        '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Overview</a>" +
+        '<h1>' + esc(sbu.name) + " &mdash; Ideal Customer Profile Dashboard</h1>" +
+        '<p>' + esc(sbu.sector) + " &middot; " + esc(sbu.period) + " &middot; Prepared for the Managing Director, AKIJ Resource</p>" +
+        '<div class="tpl-chips">' + chips + "</div>" +
+      "</header>" +
+
+      '<div class="tpl-body">' +
+        (sbu.sourceUrl ? '<div class="source-row"><a class="source-link" href="' + esc(sbu.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + icon("arrow-up-right") + "View source document</a></div>" : "") +
+        docSections +
+        '<section class="section">' +
+          '<div class="split">' +
+            '<div class="card card-pad"><div class="card-head"><div><h3>Next actions</h3><p>What management should ask for next</p></div>' + icon("target") + '</div><div class="number-list">' + (actions || '<p class="small muted">None recorded.</p>') + "</div></div>" +
           "</div>" +
-        "</div>" +
-        '<div class="detail-side">' +
-          ring(score, { label: "complete" }) +
-          '<div class="detail-side-copy"><strong>' + status.label + "</strong><span>" + sbu.icps.length + " ICPs &middot; " + esc(sbu.brands) + "</span></div>" +
-        "</div>" +
-      "</section>" +
-
-      '<div class="sbu-kpi-grid">' + kpiCards + "</div>" +
-
-      '<div class="meta-grid">' +
-        metaItem("Brand custodian", sbu.custodian) +
-        metaItem("SBU head / reviewer", sbu.head) +
-        metaItem("Version & document status", sbu.version + " &middot; " + sbu.docStatus) +
-        metaItem("Submitted / period", sbu.submissionDate + " &middot; " + sbu.period) +
-      "</div>" +
-
-      (sbu.sourceUrl ? '<div class="source-row"><a class="source-link" href="' + esc(sbu.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + icon("arrow-up-right") + "View source document (Google Docs)</a></div>" : "") +
-
-      '<div class="revenue-strip">' +
-        '<div class="revenue-cell"><div class="label">Last reported revenue</div><div class="value">' + esc(sbu.revenueActual) + '</div><div class="note">' + esc(sbu.revenueBasis) + "</div></div>" +
-        '<div class="revenue-cell"><div class="label">FY2026-27 target</div><div class="value">' + esc(sbu.revenueTarget) + '</div><div class="note">As stated in the submission</div></div>' +
-        '<div class="revenue-cell"><div class="label">Brands</div><div class="value brands-value">' + esc(sbu.brands) + '</div><div class="note">Portfolio under this SBU</div></div>' +
-      "</div>" +
-      '<p class="revenue-note">' + esc(sbu.revenueNote) + "</p>" +
-
-      '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">ICP profiles</h2><p class="section-note">' + sbu.icps.length + " ICPs &middot; " + esc(sbu.sourceDoc) + '. Tiers are shown as submitted.</p></div></div>' +
-        icpCards +
-      "</section>" +
-
-      docSections +
-
-      '<section class="section">' +
-        '<div class="split">' +
-          '<div class="card card-pad"><div class="card-head"><div><h3>Next actions</h3><p>What management should ask for next</p></div>' + icon("target") + '</div><div class="number-list">' + (actions || '<p class="small muted">None recorded.</p>') + "</div></div>" +
-        "</div>" +
-      "</section>"
+        "</section>" +
+      "</div>"
     );
   }
 

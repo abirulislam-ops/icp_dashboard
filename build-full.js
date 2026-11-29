@@ -20,7 +20,7 @@ function headingLevel(t) {
   if (/^\d+[A-Z]\.\d+/.test(t)) return 3; // 4A.1
   if (/^\d+[A-Z]\.\s/.test(t)) return 2;  // 4A.
   if (/^[A-Z]\.\s/.test(t)) return 3;     // A.
-  if (/^(Executive Summary|Table of Contents|Document Control & Approval|Sign-off|Prepared for)/.test(t)) return 1;
+  if (/^(Executive Summary(\s*\(|$)|Table of Contents|Document Control & Approval|Sign-off|Prepared for)/.test(t)) return 1;
   if (isLevel1Section(t)) return 1;        // 1. SBU & Brand Snapshot (known title)
   return 0;
 }
