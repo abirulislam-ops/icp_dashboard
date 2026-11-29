@@ -122,6 +122,7 @@
     var icps = 0;
     var tier1 = 0;
     var tier1Sbus = 0;
+    var enablers = 0;
 
     D.sbus.forEach(function (sbu) {
       var score = scoreOf(sbu);
@@ -130,6 +131,7 @@
       var sbuTier1 = sbu.icps.filter(function (icp) { return icp.tier === 1; }).length;
       tier1 += sbuTier1;
       if (sbuTier1 > 0) tier1Sbus += 1;
+      enablers += sbu.icps.filter(function (icp) { return icp.type === "Enabler"; }).length;
     });
 
     return {
@@ -141,6 +143,7 @@
       icps: icps,
       tier1: tier1,
       tier1Sbus: tier1Sbus,
+      enablers: enablers,
       below70: counts.partial + counts.incomplete
     };
   }
@@ -338,12 +341,12 @@
         '<div class="hero-content">' +
           '<span class="hero-eyebrow">ICP Management System &middot; ' + esc(D.meta.cycle) + "</span>" +
           "<h1>Who each SBU serves -<br>and <em>how ready</em> the answer is.</h1>" +
-          "<p>A portfolio view of the nine SBU ideal customer profile submissions received for FY2026-27. " +
+          "<p>A portfolio view of the " + stats.submitted + " SBU ideal customer profile submissions received for FY2026-27. " +
             "Every submission is assessed on the same ten dimensions, so completeness, evidence and decision-readiness can be compared - not just document length.</p>" +
           '<div class="hero-meta">' +
-            '<span class="hero-tag"><b>9</b> of 41 SBUs submitted</span>' +
-            '<span class="hero-tag"><b>36</b> ICPs mapped</span>' +
-            '<span class="hero-tag"><b>13</b> Tier 1 / priority</span>' +
+            '<span class="hero-tag"><b>' + stats.submitted + '</b> of ' + stats.total + ' SBUs submitted</span>' +
+            '<span class="hero-tag"><b>' + stats.icps + '</b> ICPs mapped</span>' +
+            '<span class="hero-tag"><b>' + stats.tier1 + '</b> Tier 1 / priority</span>' +
             '<span class="hero-tag">Updated <b>29 Nov 2026</b></span>' +
           "</div>" +
         "</div>" +
@@ -351,14 +354,14 @@
           ring(stats.average, { label: "portfolio" }) +
           '<div class="hero-side-caption">' +
             "<strong>" + stats.average + "% average completeness</strong>" +
-            "<span>Equal-weighted across 10 dimensions and 9 submissions</span>" +
+            "<span>Equal-weighted across 10 dimensions and " + stats.submitted + " submissions</span>" +
           "</div>" +
         "</div>" +
       "</section>" +
 
       '<div class="kpi-grid">' +
-        kpi("layers", "SBUs submitted", stats.submitted + "<small>/" + stats.total + "</small>", "22% of the portfolio; <b>" + stats.pending + "</b> still pending") +
-        kpi("users", "ICPs mapped", String(stats.icps), "35 commercial + 1 enabling audience") +
+        kpi("layers", "SBUs submitted", stats.submitted + "<small>/" + stats.total + "</small>", Math.round(stats.submitted / stats.total * 100) + "% of the portfolio; <b>" + stats.pending + "</b> still pending") +
+        kpi("users", "ICPs mapped", String(stats.icps), (stats.icps - stats.enablers) + " commercial + " + stats.enablers + " enabling audience") +
         kpi("target", "Tier 1 / priority", String(stats.tier1), "Across <b>" + stats.tier1Sbus + "</b> SBUs; AIR has none today") +
         kpi("check-square", "Average completeness", stats.average + "<small>%</small>", "Equal-weighted, 10 dimensions per SBU") +
         kpi("alert", "Need action", String(stats.below70), "<b>" + stats.counts.incomplete + " incomplete</b> + <b>" + stats.counts.partial + " partial</b>") +
@@ -415,7 +418,7 @@
               '<div class="check-item good">' + icon("check") + "<span><b>10 dimensions, equal weight.</b> Each is scored 0 (missing), 0.5 (partial) or 1 (evidenced). The percentage is the weighted total.</span></div>" +
               '<div class="check-item good">' + icon("check") + "<span><b>Status tiers.</b> Complete is 85%+, substantially complete 70-84%, partial 50-69% and incomplete below 50%.</span></div>" +
               '<div class="check-item good">' + icon("check") + "<span><b>Not a substitute for approval.</b> A complete document still needs Sales Head review and SBU Head endorsement. Sign-off is a scored dimension.</span></div>" +
-              '<div class="check-item good">' + icon("check") + "<span><b>Source.</b> Nine ICP submissions received by 29 November 2026. The 32 pending SBUs are tracked in the submission tracker.</span></div>" +
+              '<div class="check-item good">' + icon("check") + "<span><b>Source.</b> " + stats.submitted + " ICP submissions received by 29 November 2026. The " + stats.pending + " pending SBUs are tracked in the submission tracker.</span></div>" +
             "</div>" +
             '<p class="small muted" style="margin-top:14px">Data is presented on each SBU\'s stated basis. Revenue figures are not summed across SBUs because GMV, net revenue, invoiced revenue and ABP revenue are not comparable.</p>' +
           "</div>" +
@@ -446,7 +449,7 @@
     return (
       pageHead(
         "SBU submissions",
-        "Nine answers, five levels of readiness",
+        D.sbus.length + " answers, five levels of readiness",
         "Every submitted SBU is shown with its completeness score, ICP count, Tier 1 focus and the first gap that stands between the document and a decision.",
         actions
       ) +
@@ -682,7 +685,7 @@
       pageHead(
         "ICP library",
         "Every customer the portfolio has named",
-        "All 36 ICPs across the nine submitted SBUs, searchable by SBU, buyer type and priority. Proposed and provisional tiers are shown as submitted.",
+        "All " + allIcps().length + " ICPs across the " + D.sbus.length + " submitted SBUs, searchable by SBU, buyer type and priority. Proposed and provisional tiers are shown as submitted.",
         '<button class="btn" type="button" data-action="export-icps">' + icon("download") + "Export filtered ICPs</button>"
       ) +
       '<div class="filter-bar">' +
@@ -700,6 +703,7 @@
           '<option value="2"' + (state.icpTier === "2" ? " selected" : "") + ">Tier 2</option>" +
           '<option value="3"' + (state.icpTier === "3" ? " selected" : "") + ">Tier 3</option>" +
           '<option value="0"' + (state.icpTier === "0" ? " selected" : "") + ">Enabler</option>" +
+          '<option value="pending"' + (state.icpTier === "pending" ? " selected" : "") + ">Pending</option>" +
         "</select>" +
         '<span class="result-count" id="icpCount">' + rows.length + " of " + allIcps().length + " ICPs</span>" +
       "</div>" +
@@ -805,7 +809,7 @@
     return (
       pageHead(
         "Completeness & gaps",
-        "A comparable view of nine very different documents",
+        "A comparable view of " + D.sbus.length + " very different documents",
         "The matrix applies the same ten dimensions to every submission. It is a desk assessment, not an approval. Use it to decide which SBU needs a conversation, a data request or a re-submission.",
         '<button class="btn" type="button" data-action="export-gaps">' + icon("download") + "Export gap register</button>"
       ) +
@@ -934,8 +938,8 @@
     return (
       pageHead(
         "Submission tracker",
-        "Forty-one SBUs, nine answers",
-        "The full portfolio, including the 32 SBUs that have not yet submitted. A later submission is added to data.js and scored automatically - no page rewrite is needed.",
+        "Forty-one SBUs, " + D.sbus.length + " answers",
+        "The full portfolio, including the " + stats.pending + " SBUs that have not yet submitted. A later submission is added to data.js and scored automatically - no page rewrite is needed.",
         '<button class="btn" type="button" data-action="export-tracker">' + icon("download") + "Export tracker</button>"
       ) +
 
@@ -1419,6 +1423,9 @@
     if (navSubmitted) navSubmitted.textContent = stats.submitted;
     if (navIcps) navIcps.textContent = stats.icps;
     if (navPending) navPending.textContent = stats.pending;
+
+    var cycleProgress = document.getElementById("cycleProgress");
+    if (cycleProgress) cycleProgress.textContent = "Cycle 1 \u00b7 " + stats.submitted + " of " + stats.total + " SBUs submitted";
 
     if (menuBtn) {
       menuBtn.addEventListener("click", function () {
