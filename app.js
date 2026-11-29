@@ -605,6 +605,12 @@
            /^13\.\s+Quality Checklist/i.test(text);
   }
 
+  function sectionKey(title) {
+    var m = title.match(/^(\d+)\./);
+    if (m) return "sec-" + m[1];
+    return title.replace(/\d+$/, "").trim();
+  }
+
   function sectionIcon(title) {
     if (/Executive Summary/i.test(title)) return "chart";
     if (/Brand Snapshot/i.test(title)) return "layers";
@@ -642,6 +648,22 @@
         return;
       }
       if (cur) cur.blocks.push(b);
+    });
+
+    // Deduplicate sections — a populated table of contents lists every heading
+    // again as an empty section (often with a trailing page number or range).
+    var byTitle = {};
+    sections.forEach(function (sec) {
+      var key = sectionKey(sec.title);
+      if (!byTitle[key] || sec.blocks.length > byTitle[key].blocks.length) {
+        byTitle[key] = sec;
+      }
+    });
+    sections = Object.keys(byTitle).map(function (k) { return byTitle[k]; });
+
+    // Skip the table of contents and generic template sections.
+    sections = sections.filter(function (sec) {
+      return !/Table of Contents|How to Use This Template|Key Definitions|Evidence & Governance Standards/i.test(sec.title);
     });
 
     return sections.map(function (sec) {
