@@ -575,11 +575,17 @@
     );
   }
 
+  var GENERIC_TEXT_RE = /complete this page last|a short, factual view|one-page overview|brings together|earns how much|demographics tell us who|fill this from research|record every gap|one gap per row|keep findings separate|fill every section|replace grey italic|one profile card per icp|separate b2c and b2b|every number needs a source|product fit must be specific|run the quality checklist|right-click the table|this template follows|complete this section last|instructions for brand custodians/i;
+
   function renderDocField(f) {
-    var vals = (f.values || []).map(function (v) { return esc(v); }).join(" ");
+    var vals = (f.values || []).map(function (v) { return esc(v); }).join(" ").trim();
     if (!f.label && !vals) return "";
+    if (f.label === "—" && (!vals || vals === "—")) return "";
+    if (!vals) {
+      if (GENERIC_TEXT_RE.test(f.label)) return ""; // generic template instruction
+      return '<p class="icp-detail-para icp-detail-label">' + esc(f.label) + "</p>";
+    }
     if (!f.label) return '<p class="icp-detail-para">' + vals + "</p>";
-    if (!vals) return '<p class="icp-detail-para icp-detail-label">' + esc(f.label) + "</p>";
     return (
       '<div class="icp-detail-field">' +
         '<span class="icp-detail-key">' + esc(f.label) + "</span>" +
@@ -588,15 +594,26 @@
     );
   }
 
-  function renderDetailedProfile(sbu) {
+  function isSkippedSection(text) {
+    return /^11\.\s+ICP Gap Register/i.test(text) ||
+           /^12\.\s+ICP Action Plan/i.test(text) ||
+           /^13\.\s+Quality Checklist/i.test(text);
+  }
+
+  function renderDocSections(sbu) {
     var fp = (typeof FULL_PROFILES !== "undefined" && FULL_PROFILES[sbu.code]) || null;
     if (!fp || !fp.available || !fp.blocks) return "";
     var blocks = fp.blocks;
-    var cards = [];
-    var inSection = false;
+    var html = "";
     var started = false;
-    var curCard = null;
-    var curSub = null;
+    var skip = false;
+    var inSection = false;
+    var inSub = false;
+    var inSubSec = false;
+
+    function closeSubSec() { if (inSubSec) { html += "</div>"; inSubSec = false; } }
+    function closeSub() { closeSubSec(); if (inSub) { html += "</div>"; inSub = false; } }
+    function closeSection() { closeSub(); if (inSection) { html += "</div></section>"; inSection = false; } }
 
     blocks.forEach(function (b) {
       if (!started) {
@@ -604,46 +621,31 @@
         if (!started) return;
       }
       if (b.t === "h" && b.level === 1) {
-        if (/^4\.\s+ICP Profile Cards/i.test(b.text) && !/\s+\d+$/.test(b.text)) inSection = true;
-        else if (inSection) inSection = false;
+        closeSection();
+        skip = isSkippedSection(b.text);
+        if (!skip) {
+          html += '<section class="doc-section"><h3 class="doc-section-title">' + esc(b.text) + '</h3><div class="doc-section-body">';
+          inSection = true;
+        }
         return;
       }
-      if (!inSection) return;
+      if (skip || !inSection) return;
       if (b.t === "h" && b.level === 2) {
-        if (curCard) cards.push(curCard);
-        curCard = { title: b.text, sections: [] };
-        curSub = null;
+        closeSub();
+        html += '<div class="doc-sub"><h4 class="doc-sub-title">' + esc(b.text) + '</h4><div class="doc-sub-body">';
+        inSub = true;
         return;
       }
       if (b.t === "h" && b.level === 3) {
-        if (!curCard) return;
-        curSub = { title: b.text, fields: [] };
-        curCard.sections.push(curSub);
+        closeSubSec();
+        html += '<div class="doc-subsec"><h5 class="doc-subsec-title">' + esc(b.text) + '</h5>';
+        inSubSec = true;
         return;
       }
-      if (b.t === "f" && curCard && curSub) curSub.fields.push(b);
+      html += renderDocField(b);
     });
-    if (curCard) cards.push(curCard);
-    if (!cards.length) return "";
-    return '<div class="icp-detail-grid">' + cards.map(renderIcpDetailCard).join("") + "</div>";
-  }
-
-  function renderIcpDetailCard(card) {
-    var body = card.sections.map(function (sec) {
-      var fields = sec.fields.map(renderDocField).join("");
-      return (
-        '<div class="icp-detail-sub">' +
-          '<h4 class="icp-detail-sub-title">' + esc(sec.title) + "</h4>" +
-          '<div class="icp-detail-fields">' + fields + "</div>" +
-        "</div>"
-      );
-    }).join("");
-    return (
-      '<article class="icp-detail-card">' +
-        '<h3 class="icp-detail-title">' + esc(card.title) + "</h3>" +
-        body +
-      "</article>"
-    );
+    closeSection();
+    return html;
   }
 
   function renderSbuDetail(id) {
@@ -656,7 +658,7 @@
     var icpCards = sbu.icps.length
       ? '<div class="icp-grid">' + sbu.icps.map(icpCard).join("") + "</div>"
       : emptyState("No ICPs defined", "This SBU has not yet defined its ideal customer profiles.");
-    var detailedProfile = renderDetailedProfile(sbu);
+    var docSections = renderDocSections(sbu);
     var actions = sbu.nextActions.map(function (item) {
       return '<div class="number-item">' + esc(item) + "</div>";
     }).join("");
@@ -699,10 +701,7 @@
         icpCards +
       "</section>" +
 
-      (detailedProfile ? '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">Detailed ICP profile</h2><p class="section-note">Demographics, psychographics, needs and decision journey for each ICP.</p></div></div>' +
-        detailedProfile +
-      "</section>" : "") +
+      docSections +
 
       '<section class="section">' +
         '<div class="split">' +

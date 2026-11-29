@@ -19,10 +19,36 @@ const srcDir = path.join(__dirname, "sources");
 function headingLevel(t) {
   if (/^\d+[A-Z]\.\d+/.test(t)) return 3; // 4A.1
   if (/^\d+[A-Z]\.\s/.test(t)) return 2;  // 4A.
-  if (/^\d+\.\s/.test(t)) return 1;       // 1.
   if (/^[A-Z]\.\s/.test(t)) return 3;     // A.
   if (/^(Executive Summary|Table of Contents|Document Control & Approval|Sign-off|Prepared for)/.test(t)) return 1;
+  if (isLevel1Section(t)) return 1;        // 1. SBU & Brand Snapshot (known title)
   return 0;
+}
+
+var LEVEL1_SECTIONS = [
+  "SBU & Brand Snapshot",
+  "Market Context & Segmentation Logic",
+  "ICP Summary Matrix",
+  "ICP Profile Cards",
+  "ICP Prioritisation Scorecard",
+  "Demographic \u00d7 Product Fit Matrix",
+  "Anti-ICP",
+  "Cross-SBU Synergy Opportunities",
+  "ICP Capability Maturity Self-Assessment",
+  "Roles & Accountability",
+  "ICP Gap Register",
+  "ICP Action Plan",
+  "Quality Checklist"
+];
+
+function isLevel1Section(t) {
+  var m = t.match(/^\d+\.\s*(.+)$/);
+  if (!m) return false;
+  var title = m[1];
+  for (var i = 0; i < LEVEL1_SECTIONS.length; i += 1) {
+    if (title.indexOf(LEVEL1_SECTIONS[i]) === 0) return true;
+  }
+  return false;
 }
 
 function normalizeRaw(text) {
