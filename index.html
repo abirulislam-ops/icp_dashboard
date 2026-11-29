@@ -26,30 +26,25 @@
             <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg>
             <span>Overview</span>
           </a>
-          <a class="nav-link" href="#/submissions" data-route="submissions">
-            <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
-            <span>SBU submissions</span>
-            <span class="nav-count" id="navSubmitted">9</span>
-          </a>
-          <a class="nav-link" href="#/icps" data-route="icps">
-            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
-            <span>ICP library</span>
-            <span class="nav-count" id="navIcps">36</span>
-          </a>
         </nav>
+      </div>
+
+      <div class="nav-section">
+        <p class="nav-label">SBU ICP profiles <span class="nav-label-count" id="navSubmitted">15</span></p>
+        <nav id="sbuNav" aria-label="SBU ICP profiles"><!-- populated from data.js --></nav>
       </div>
 
       <div class="nav-section">
         <p class="nav-label">Assurance</p>
         <nav>
-          <a class="nav-link" href="#/completeness" data-route="completeness">
-            <svg class="icon" aria-hidden="true"><use href="#i-check-square"></use></svg>
-            <span>Completeness &amp; gaps</span>
+          <a class="nav-link" href="#/gaps" data-route="gaps">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <span>Gap analysis</span>
           </a>
           <a class="nav-link" href="#/tracker" data-route="tracker">
             <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
             <span>Submission tracker</span>
-            <span class="nav-count" id="navPending">32</span>
+            <span class="nav-count" id="navPending">26</span>
           </a>
         </nav>
       </div>
@@ -124,6 +119,7 @@
   </svg>
 
   <script src="data.js"></script>
+  <script src="full-profiles.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

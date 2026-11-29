@@ -3386,3 +3386,325 @@ body.modal-open {
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   Rebuild: per-SBU ICP profile tabs + consolidated gap analysis
+   ========================================================================== */
+
+.nav-label-count {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(233, 229, 219, 0.7);
+  vertical-align: 1px;
+}
+
+.sbu-nav {
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.sbu-nav-code {
+  flex: 0 0 30px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(214, 174, 94, 0.9);
+}
+
+.sbu-nav-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sbu-nav-dot {
+  margin-left: auto;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.sbu-nav-dot.complete { background: var(--green); }
+.sbu-nav-dot.substantial { background: var(--teal); }
+.sbu-nav-dot.partial { background: var(--amber); }
+.sbu-nav-dot.incomplete { background: var(--red); }
+
+/* Full ICP profile cards */
+.icp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.icp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+.icp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+}
+
+.icp-card-code {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.icp-card-title {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.icp-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.icp-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.icp-card-section h4 {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 4px;
+}
+
+.icp-card-section p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.brands-value {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Missing items by SBU (gap analysis) */
+.missing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.miss-sbu {
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.miss-sbu-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.miss-sbu-head strong {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.miss-sbu-head span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .icp-grid,
+  .missing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .icp-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Full ICP document (parsed source .txt)
+   ========================================================================== */
+
+.doc-card {
+  padding: 26px 28px;
+}
+
+.doc {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-h1 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--line);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.doc-h1:first-child {
+  margin-top: 0;
+}
+
+.doc-h2 {
+  margin-top: 22px;
+  margin-bottom: 6px;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--navy-2);
+}
+
+.doc-h3 {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.doc-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.doc-label {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.doc-value {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.doc-para {
+  margin: 8px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.doc-label-only {
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .doc-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* ==========================================================================
+   Data Gap classification
+   ========================================================================== */
+
+.badge.data-gap {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid var(--red-line);
+}
+
+.data-gap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.data-gap-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--red-line);
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+}
+
+.data-gap-row .monogram {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  font-size: 12px;
+}
+
+.data-gap-info strong {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.data-gap-info p {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--red);
+}
+
+@media (max-width: 760px) {
+  .data-gap-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .data-gap-row .btn {
+    grid-column: 2;
+  }
+}

@@ -64,6 +64,12 @@
     return ICP_STATUS_TIERS[ICP_STATUS_TIERS.length - 1];
   }
 
+  function hasDataGap(sbu) {
+    // A "Data Gap" means the brand custodian supplied no revenue figure at all.
+    return /evidence required|not provided|not set|not disclosed|not stated|not populated/i
+      .test(String(sbu.revenueTarget || ""));
+  }
+
   function tierClass(tier) {
     if (tier === 1) return "tier1";
     if (tier === 2) return "tier2";
@@ -370,7 +376,7 @@
       '<section class="section">' +
         '<div class="section-head">' +
           '<div><h2 class="section-title">Submission health</h2><p class="section-note">Status is derived from the completeness score. A high score still requires management sign-off before an ICP can be treated as approved.</p></div>' +
-          '<a class="section-link" href="#/completeness">See the matrix ' + icon("arrow-right") + "</a>" +
+          '<a class="section-link" href="#/gaps">See the gap analysis ' + icon("arrow-right") + "</a>" +
         "</div>" +
         '<div class="card card-pad status-card">' +
           "<div>" +
@@ -386,7 +392,6 @@
       '<section class="section">' +
         '<div class="section-head">' +
           '<div><h2 class="section-title">SBU completeness ranking</h2><p class="section-note">The strongest submissions reconcile a target, a customer set and an execution plan. The weakest have a taxonomy but no economics.</p></div>' +
-          '<a class="section-link" href="#/submissions">All submissions ' + icon("arrow-right") + "</a>" +
         "</div>" +
         '<div class="card card-pad"><div class="rank-list">' + ranking + "</div></div>" +
       "</section>" +
@@ -401,7 +406,6 @@
       '<section class="section">' +
         '<div class="section-head">' +
           '<div><h2 class="section-title">Tier 1 and priority ICPs</h2><p class="section-note">Where the SBUs propose to invest, defend or build. Proposed and provisional tiers are shown as submitted.</p></div>' +
-          '<a class="section-link" href="#/icps">Open the ICP library ' + icon("arrow-right") + "</a>" +
         "</div>" +
         '<div class="focus-grid">' + focus + "</div>" +
       "</section>" +
@@ -542,83 +546,70 @@
      SBU detail
      ------------------------------------------------------------------------ */
 
+  function renderFullDocument(sbu) {
+    var fp = (typeof FULL_PROFILES !== "undefined" && FULL_PROFILES[sbu.code]) || null;
+    if (!fp || !fp.available || !fp.blocks || !fp.blocks.length) {
+      return (
+        '<div class="empty-state">' + icon("file") +
+          "<h3>Full document not available</h3>" +
+          "<p>The source document could not be fetched. It must be shared &ldquo;Anyone with the link&rdquo;, then re-run <code>fetch-sources.js</code> and <code>build-full.js</code>.</p>" +
+        "</div>"
+      );
+    }
+    var html = "";
+    var started = false;
+    fp.blocks.forEach(function (block) {
+      if (!started) {
+        if (block.t === "h" && /Executive Summary/i.test(block.text)) started = true;
+        if (!started) return;
+      }
+      if (block.t === "h") html += docHeading(block);
+      else html += docField(block);
+    });
+    return '<div class="doc">' + html + "</div>";
+  }
+
+  function docHeading(block) {
+    var cls = block.level === 1 ? "doc-h1" : block.level === 2 ? "doc-h2" : "doc-h3";
+    return '<div class="' + cls + '">' + esc(block.text) + "</div>";
+  }
+
+  function docField(block) {
+    var vals = (block.values || []).map(function (v) { return esc(v); }).join("<br>");
+    if (!block.label && !vals) return "";
+    if (!block.label) return '<p class="doc-para">' + vals + "</p>";
+    if (!vals) return '<p class="doc-para doc-label-only">' + esc(block.label) + "</p>";
+    return (
+      '<div class="doc-row">' +
+        '<div class="doc-label">' + esc(block.label) + "</div>" +
+        '<div class="doc-value">' + vals + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderSbuDetail(id) {
     var sbu = sbuById(id);
     if (!sbu) return notFound("That SBU is not in the submitted set.");
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
-    var dims = ICP_DIMENSIONS.map(function (dim) {
-      var value = sbu.dimensions[dim.key];
-      return (
-        '<div class="dimension-row">' +
-          '<div class="dimension-head"><strong>' + esc(dim.label) + '</strong><span class="dimension-score ' + scoreClass(value.s) + '">' + scoreLabel(value.s) + "</span></div>" +
-          '<div class="dimension-bar"><i class="' + scoreClass(value.s) + '"></i></div>' +
-          '<p class="dimension-note">' + esc(value.note) + "</p>" +
-        "</div>"
-      );
-    }).join("");
 
-    var evidenced = Object.keys(sbu.dimensions).filter(function (key) { return sbu.dimensions[key].s === 1; }).length;
-    var partial = Object.keys(sbu.dimensions).filter(function (key) { return sbu.dimensions[key].s === 0.5; }).length;
-    var missing = Object.keys(sbu.dimensions).filter(function (key) { return sbu.dimensions[key].s === 0; }).length;
-
-    var icpRows = sbu.icps.map(function (icp) {
-      return (
-        '<tr class="clickable" tabindex="0" data-action="open-icp" data-sbu="' + sbu.id + '" data-code="' + esc(icp.code) + '" aria-label="Open ' + esc(icp.name) + '">' +
-          '<td><div class="icp-code">' + esc(icp.code) + '</div><div class="icp-name">' + esc(icp.name) + "</div></td>" +
-          "<td>" + badgeType(icp.type) + "</td>" +
-          "<td>" + badgeTier(icp) + "</td>" +
-          '<td class="num">' + esc(icp.revenue) + "</td>" +
-          '<td class="num">' + esc(icp.share) + "</td>" +
-          "<td>" + badgeEvidence(icp.evidence) + "</td>" +
-        "</tr>"
-      );
-    }).join("");
-
-    var gaps = sbu.gaps.slice().sort(function (a, b) {
-      return String(a.priority).localeCompare(String(b.priority));
-    }).map(function (gap) {
-      return (
-        '<div class="gap-row">' +
-          '<div class="gap-priority">' + badgePriority(gap.priority) + "</div>" +
-          '<div class="gap-sbu">' + esc(gap.id) + "<span>Gap ID</span></div>" +
-          '<div class="gap-title">' + esc(gap.title) + "</div>" +
-          '<div class="gap-detail">' + esc(gap.detail) + "</div>" +
-        "</div>"
-      );
-    }).join("");
-
-    var missingList = sbu.missing.map(function (item) {
-      return '<div class="check-item miss">' + icon("x") + "<span>" + esc(item) + "</span></div>";
-    }).join("");
-
-    var strengthList = sbu.strengths.map(function (item) {
-      return '<div class="check-item good">' + icon("check") + "<span>" + esc(item) + "</span></div>";
-    }).join("");
-
-    var actions = sbu.nextActions.map(function (item) {
-      return '<div class="number-item">' + esc(item) + "</div>";
-    }).join("");
-
-    var evidence = sbu.evidence.map(function (item) {
-      return '<span class="evidence-tag">' + esc(item) + "</span>";
-    }).join("");
+    var fullDoc = renderFullDocument(sbu);
 
     return (
-      '<a class="back-link" href="#/submissions">' + icon("arrow-left") + "Back to submissions</a>" +
+      '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Back to overview</a>" +
       '<section class="detail-hero">' +
         '<div class="detail-identity">' +
           '<span class="monogram">' + esc(sbu.code) + "</span>" +
           "<div>" +
             "<h1>" + esc(sbu.name) + "</h1>" +
             '<p class="legal">' + esc(sbu.legalName) + " &middot; " + esc(sbu.sector) + "</p>" +
-            '<div class="detail-tags">' + badgeStatus(score) + badgeType(sbu.docStatus) + '<span class="badge type">' + esc(sbu.period) + "</span></div>" +
+            '<div class="detail-tags">' + (hasDataGap(sbu) ? '<span class="badge data-gap">Data Gap</span>' : "") + badgeStatus(score) + badgeType(sbu.docStatus) + '<span class="badge type">' + esc(sbu.period) + "</span></div>" +
           "</div>" +
         "</div>" +
         '<div class="detail-side">' +
           ring(score, { label: "complete" }) +
-          '<div class="detail-side-copy"><strong>' + status.label + "</strong><span>" + evidenced + " of 10 dimensions fully evidenced; " + partial + " partial and " + missing + " missing.</span></div>" +
+          '<div class="detail-side-copy"><strong>' + status.label + "</strong><span>" + sbu.icps.length + " ICPs &middot; " + esc(sbu.brands) + "</span></div>" +
         "</div>" +
       "</section>" +
 
@@ -634,37 +625,13 @@
       '<div class="revenue-strip">' +
         '<div class="revenue-cell"><div class="label">Last reported revenue</div><div class="value">' + esc(sbu.revenueActual) + '</div><div class="note">' + esc(sbu.revenueBasis) + "</div></div>" +
         '<div class="revenue-cell"><div class="label">FY2026-27 target</div><div class="value">' + esc(sbu.revenueTarget) + '</div><div class="note">As stated in the submission</div></div>' +
-        '<div class="revenue-cell"><div class="label">Revenue basis</div><div class="value">' + esc(sbu.revenueBasis) + '</div><div class="note">Not normalised across SBUs</div></div>' +
+        '<div class="revenue-cell"><div class="label">Brands</div><div class="value brands-value">' + esc(sbu.brands) + '</div><div class="note">Portfolio under this SBU</div></div>' +
       "</div>" +
       '<p class="revenue-note">' + esc(sbu.revenueNote) + "</p>" +
 
       '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">Completeness by dimension</h2><p class="section-note">Each dimension is scored 0, 0.5 or 1. The note explains the evidence behind the score.</p></div></div>' +
-        '<div class="card card-pad"><div class="dimension-grid">' + dims + "</div></div>" +
-      "</section>" +
-
-      '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">ICP portfolio</h2><p class="section-note">Click any ICP to open the profile summary. Revenue is shown on the SBU\'s stated basis.</p></div><span class="small muted">' + sbu.icps.length + " ICPs</span></div>" +
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>ICP</th><th>Type</th><th>Priority</th><th>FY27 revenue</th><th>Share</th><th>Evidence</th></tr></thead><tbody>' + icpRows + "</tbody></table></div>" +
-      "</section>" +
-
-      '<section class="section">' +
-        '<div class="split">' +
-          '<div class="card card-pad"><div class="card-head"><div><h3>What is missing</h3><p>Items that block a clean approval</p></div>' + icon("alert") + '</div><div class="check-list">' + missingList + "</div></div>" +
-          '<div class="card card-pad"><div class="card-head"><div><h3>What is strong</h3><p>Reusable assets in this submission</p></div>' + icon("check") + '</div><div class="check-list">' + strengthList + "</div></div>" +
-        "</div>" +
-      "</section>" +
-
-      '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">Gap register</h2><p class="section-note">P0 gaps are prerequisites or material risks. P1 gaps are needed to reach the target state.</p></div><span class="small muted">' + sbu.gaps.length + " gaps</span></div>" +
-        '<div class="card card-pad"><div class="gap-list">' + gaps + "</div></div>" +
-      "</section>" +
-
-      '<section class="section">' +
-        '<div class="split">' +
-          '<div class="card card-pad"><div class="card-head"><div><h3>Next actions</h3><p>What management should ask for next</p></div>' + icon("target") + '</div><div class="number-list">' + actions + "</div></div>" +
-          '<div class="card card-pad"><div class="card-head"><div><h3>Evidence base</h3><p>Sources cited in the submission</p></div>' + icon("database") + '</div><div class="evidence-tags">' + evidence + '</div><p class="small muted" style="margin-top:14px">Source document: ' + esc(sbu.sourceDoc) + "</p></div>" +
-        "</div>" +
+        '<div class="section-head"><div><h2 class="section-title">Full ICP document</h2><p class="section-note">The complete source document, rendered in the dashboard. ' + sbu.icps.length + " ICPs &middot; " + esc(sbu.sourceDoc) + '.</p></div></div>' +
+        '<div class="card card-pad doc-card">' + fullDoc + "</div>" +
       "</section>"
     );
   }
@@ -761,7 +728,7 @@
      Completeness and gaps
      ------------------------------------------------------------------------ */
 
-  function renderCompleteness() {
+  function renderGaps() {
     var headerCells = ICP_DIMENSIONS.map(function (dim) {
       return '<th title="' + esc(dim.description) + '">' + esc(dim.short) + "</th>";
     }).join("");
@@ -808,13 +775,39 @@
 
     var gapList = filteredGaps();
 
+    var missingBySbu = D.sbus.map(function (sbu) {
+      return (
+        '<div class="miss-sbu">' +
+          '<div class="miss-sbu-head"><strong>' + esc(sbu.name) + "</strong><span>" + esc(sbu.code) + " &middot; " + sbu.missing.length + " items</span></div>" +
+          '<div class="check-list">' + sbu.missing.map(function (m) {
+            return '<div class="check-item miss">' + icon("x") + "<span>" + esc(m) + "</span></div>";
+          }).join("") + "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var dataGapRows = D.sbus.filter(hasDataGap).map(function (sbu) {
+      return (
+        '<div class="data-gap-row">' +
+          '<span class="monogram">' + esc(sbu.code) + "</span>" +
+          '<div class="data-gap-info"><strong>' + esc(sbu.name) + "</strong><p>" + esc(sbu.revenueNote) + "</p></div>" +
+          '<a class="btn btn-sm" href="#/sbu/' + sbu.id + '">Open ' + icon("arrow-right") + "</a>" +
+        "</div>"
+      );
+    }).join("");
+
     return (
       pageHead(
-        "Completeness & gaps",
-        "A comparable view of " + D.sbus.length + " very different documents",
-        "The matrix applies the same ten dimensions to every submission. It is a desk assessment, not an approval. Use it to decide which SBU needs a conversation, a data request or a re-submission.",
+        "Gap analysis",
+        "Every gap in one place",
+        "All gaps, missing items and completeness scores consolidated across the " + D.sbus.length + " submitted SBUs. Use it to decide which SBU needs a conversation, a data request or a re-submission.",
         '<button class="btn" type="button" data-action="export-gaps">' + icon("download") + "Export gap register</button>"
       ) +
+
+      (dataGapRows ? '<section class="section">' +
+        '<div class="section-head"><div><h2 class="section-title">Data gaps</h2><p class="section-note">SBUs where the brand custodian supplied no revenue figure. A data gap is distinct from an analysis or execution gap.</p></div><span class="small muted">' + D.sbus.filter(hasDataGap).length + ' SBUs</span></div>' +
+        '<div class="card card-pad"><div class="data-gap-list">' + dataGapRows + "</div></div>" +
+      "</section>" : "") +
 
       '<div class="card card-pad" style="margin-bottom:18px">' +
         '<div class="section-head" style="margin-bottom:10px"><div><h2 class="section-title" style="font-size:21px">Completeness matrix</h2><p class="section-note">Hover or tap a cell for the dimension note. OWN = submission &amp; ownership, REG = ICP register, DEP = profile depth, SIZ = market sizing, REV = revenue allocation, ECO = customer economics, EVD = evidence, PRI = prioritisation, EXE = execution, VAL = validation.</p></div></div>' +
@@ -839,6 +832,11 @@
           '<span class="result-count">P0 first; then P1 and P2</span>' +
         "</div>" +
         '<div class="card card-pad"><div class="gap-list" id="gapList">' + gapRows(gapList) + "</div></div>" +
+      "</section>" +
+
+      '<section class="section">' +
+        '<div class="section-head"><div><h2 class="section-title">What is missing</h2><p class="section-note">Items flagged as missing or not-yet-supplied, grouped by SBU. These are the requests to send back to each custodian.</p></div></div>' +
+        '<div class="missing-grid">' + missingBySbu + "</div>" +
       "</section>" +
 
       '<section class="section">' +
@@ -1193,23 +1191,25 @@
   }
 
   function setActiveNav(route) {
-    var active = route.page === "sbu" ? "submissions" : route.page;
     $$(".nav-link").forEach(function (link) {
-      link.classList.toggle("active", link.getAttribute("data-route") === active);
+      var routeAttr = link.getAttribute("data-route");
+      if (route.page === "sbu" && routeAttr === "sbu") {
+        link.classList.toggle("active", link.getAttribute("data-id") === route.param);
+      } else {
+        link.classList.toggle("active", routeAttr === route.page);
+      }
     });
   }
 
   function setCrumb(route) {
     var labels = {
       overview: "Portfolio overview",
-      submissions: "SBU submissions",
-      icps: "ICP library",
-      completeness: "Completeness &amp; gaps",
+      gaps: "Gap analysis",
       tracker: "Submission tracker"
     };
     if (route.page === "sbu") {
       var sbu = sbuById(route.param);
-      crumb.innerHTML = 'SBU submissions <span class="sep">/</span> <strong>' + esc(sbu ? sbu.name : "Unknown SBU") + "</strong>";
+      crumb.innerHTML = 'SBU ICP profiles <span class="sep">/</span> <strong>' + esc(sbu ? sbu.name : "Unknown SBU") + "</strong>";
     } else {
       crumb.innerHTML = "<strong>" + (labels[route.page] || "Portfolio overview") + "</strong>";
     }
@@ -1231,10 +1231,8 @@
     var html = "";
 
     if (route.page === "overview") html = renderOverview();
-    else if (route.page === "submissions") html = renderSubmissions();
     else if (route.page === "sbu") html = renderSbuDetail(route.param);
-    else if (route.page === "icps") html = renderIcpLibrary();
-    else if (route.page === "completeness") html = renderCompleteness();
+    else if (route.page === "gaps") html = renderGaps();
     else if (route.page === "tracker") html = renderTracker();
     else html = notFound("The page you asked for does not exist.");
 
@@ -1417,14 +1415,31 @@
     }
   }
 
+  function renderSbuNav() {
+    var nav = document.getElementById("sbuNav");
+    if (!nav) return;
+    nav.innerHTML = D.sbus.slice().sort(function (a, b) {
+      return scoreOf(b) - scoreOf(a);
+    }).map(function (sbu) {
+      var score = scoreOf(sbu);
+      var st = statusFor(score);
+      return (
+        '<a class="nav-link sbu-nav" href="#/sbu/' + sbu.id + '" data-route="sbu" data-id="' + sbu.id + '">' +
+          '<span class="sbu-nav-code">' + esc(sbu.code) + "</span>" +
+          '<span class="sbu-nav-name">' + esc(sbu.name) + "</span>" +
+          '<span class="sbu-nav-dot ' + st.className + '" title="' + score + '% complete"></span>' +
+        "</a>"
+      );
+    }).join("");
+  }
+
   function init() {
     var stats = portfolioStats();
     var navSubmitted = document.getElementById("navSubmitted");
-    var navIcps = document.getElementById("navIcps");
     var navPending = document.getElementById("navPending");
     if (navSubmitted) navSubmitted.textContent = stats.submitted;
-    if (navIcps) navIcps.textContent = stats.icps;
     if (navPending) navPending.textContent = stats.pending;
+    renderSbuNav();
 
     var cycleProgress = document.getElementById("cycleProgress");
     if (cycleProgress) cycleProgress.textContent = "Cycle 1 \u00b7 " + stats.submitted + " of " + stats.total + " SBUs submitted";
