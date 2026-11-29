@@ -746,6 +746,16 @@
       return '<div class="number-item">' + esc(item) + "</div>";
     }).join("");
 
+    var kpiCards = [
+      [String(sbu.icps.length), "ICPs"],
+      [String(sbu.icps.filter(function (icp) { return icp.tier === 1; }).length), "Tier 1 focus"],
+      [sbu.revenueTarget, "FY27 target"],
+      [score + "%", "Quality score"],
+      [dataScoreOf(sbu) + "%", "Data score"]
+    ].map(function (item) {
+      return '<div class="sbu-kpi"><b>' + esc(item[0]) + "</b><span>" + esc(item[1]) + "</span></div>";
+    }).join("");
+
     return (
       '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Back to overview</a>" +
       '<section class="detail-hero">' +
@@ -762,6 +772,8 @@
           '<div class="detail-side-copy"><strong>' + status.label + "</strong><span>" + sbu.icps.length + " ICPs &middot; " + esc(sbu.brands) + "</span></div>" +
         "</div>" +
       "</section>" +
+
+      '<div class="sbu-kpi-grid">' + kpiCards + "</div>" +
 
       '<div class="meta-grid">' +
         metaItem("Brand custodian", sbu.custodian) +
