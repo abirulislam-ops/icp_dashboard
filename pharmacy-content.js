@@ -112,5 +112,10 @@
     "<h3>E.1 ID conventions</h3>" + $(["Artifact", "Format", "Example"], [["ICP", "&lt;SBU&gt;-ICP-nn", "PHM-ICP-01"], ["Capability", "ICP-C-nn", "ICP-C-07"], ["Decision", "&lt;SBU&gt;-ICP-D-nn", "PHM-ICP-D-03"], ["Gap", "&lt;SBU&gt;-ICP-G-nn", "PHM-ICP-G-01"], ["KPI", "ICP-KPI-nn", "ICP-KPI-05"], ["Match criterion", "&lt;SBU&gt;-ICP-M-nn", "PHM-ICP-M-01"]]) +
     "<h3>E.2 Glossary</h3>" + $(["Term", "Definition"], [["ICP", "Customer group most valuable to the SBU and profitably serviceable"], ["ICPMS", "Group method, data, processes and governance for ICPs"], ["Customer 360", "Single view of a customer across systems"], ["Customer Fit / Attractiveness", "Can we serve them well / are they worth serving"], ["Cost-to-Serve", "Costs beyond product cost: logistics, sales, trade spend, credit"], ["Contribution", "Revenue minus product cost and cost-to-serve"], ["CLV", "Expected contribution over the relationship"], ["ECL", "Expected credit loss"], ["Psychometric profile", "Motivations, attitudes, decision style"], ["DMU", "People in a B2B buying decision"], ["Control Tower", "Group dashboard of standard KPIs"], ["CoE", "Centre of Excellence owning ICP method"], ["AS-IS / TO-BE", "Current / target state"]]));
 
-  window.PHARMACY_CONTENT = { sections: S, icp: ICP };
+  window.PHARMACY_CONTENT = {
+    sections: S,
+    icp: ICP,
+    subtitle: "FY2026-27 &middot; Demographic Segmentation &amp; Product-Fit Plan &middot; Prepared for the Managing Director, AKIJ Resource",
+    footer: "Source: AKIJ_Pharmacy_ICP_Profile_FY2026-27_v1.0.docx &middot; &ldquo;Est.&rdquo; = management estimate as stated in the report"
+  };
 })();

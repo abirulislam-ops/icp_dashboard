@@ -852,7 +852,10 @@
     if (!sbu) return notFound("That SBU is not in the submitted set.");
 
     if (sbu.id === "pharmacy" && typeof PHARMACY_CONTENT !== "undefined") {
-      return renderPharmacyDetail(sbu);
+      return renderTemplateDetail(sbu, PHARMACY_CONTENT);
+    }
+    if (sbu.id === "essential" && typeof ESSENTIAL_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, ESSENTIAL_CONTENT);
     }
 
     var score = scoreOf(sbu);
@@ -895,26 +898,31 @@
   }
 
   /* ------------------------------------------------------------------------
-     Pharmacy template dashboard (exact copy, navy/gold theme)
+     Template-content dashboards (Pharmacy, Essential) — exact copy, navy/gold
      ------------------------------------------------------------------------ */
 
-  var pharmaState = { cur: "ICP-01", tab: 0 };
+  var tmplContent = null;       // active content object ({ sections, icp, footer })
+  var tmplState = { cur: "", tab: 0 };
 
-  function pharmaNavLabel(title) {
+  function tmplNavLabel(title) {
     return String(title).replace(/&amp;/g, "&").replace(/^\d+\.\s/, "");
   }
 
-  function renderPharmacyDetail(sbu) {
-    var pc = PHARMACY_CONTENT;
+  function renderTemplateDetail(sbu, content) {
+    tmplContent = content;
+    if (!tmplState.cur || !content.icp[tmplState.cur]) {
+      tmplState.cur = Object.keys(content.icp)[0] || "";
+      tmplState.tab = 0;
+    }
     var nav = '<nav class="doc-nav"><div class="doc-nav-inner">' +
-      pc.sections.map(function (sec) {
-        return '<button class="doc-nav-link" type="button" data-action="doc-scroll" data-target="pharma-' + sec.id + '">' + esc(pharmaNavLabel(sec.t)) + '</button>';
+      content.sections.map(function (sec) {
+        return '<button class="doc-nav-link" type="button" data-action="doc-scroll" data-target="tmpl-' + sec.id + '">' + esc(tmplNavLabel(sec.t)) + '</button>';
       }).join("") +
       '</div></nav>';
 
-    var body = pc.sections.map(function (sec) {
-      return '<section class="doc-section pharma-section" id="pharma-' + sec.id + '">' +
-        '<h2 class="doc-section-title">' + esc(pharmaNavLabel(sec.t)) + '</h2>' +
+    var body = content.sections.map(function (sec) {
+      return '<section class="doc-section pharma-section" id="tmpl-' + sec.id + '">' +
+        '<h2 class="doc-section-title">' + esc(tmplNavLabel(sec.t)) + '</h2>' +
         '<p class="pharma-sub">' + esc(sec.sub) + '</p>' +
         '<div class="pharma">' + sec.body + '</div>' +
       '</section>';
@@ -927,11 +935,15 @@
       "Internal &ndash; Restricted"
     ].map(function (c) { return '<span class="tpl-chip">' + c + "</span>"; }).join("");
 
+    var footer = content.footer
+      ? '<p class="pharma-footer">' + content.footer + '</p>'
+      : "";
+
     return (
       '<header class="tpl-header">' +
         '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Overview</a>" +
         '<h1>' + esc(sbu.name) + " &mdash; Ideal Customer Profile Dashboard</h1>" +
-        '<p>FY2026-27 &middot; Demographic Segmentation &amp; Product-Fit Plan &middot; Prepared for the Managing Director, AKIJ Resource</p>' +
+        '<p>' + (content.subtitle || "FY2026-27 &middot; Demographic Segmentation &amp; Product-Fit Plan &middot; Prepared for the Managing Director, AKIJ Resource") + '</p>' +
         '<div class="tpl-chips">' + chips + "</div>" +
       "</header>" +
 
@@ -939,24 +951,24 @@
         (sbu.sourceUrl ? '<div class="source-row"><a class="source-link" href="' + esc(sbu.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + icon("arrow-up-right") + "View source document</a></div>" : "") +
         nav +
         body +
-        '<p class="pharma-footer">Source: AKIJ_Pharmacy_ICP_Profile_FY2026-27_v1.0.docx &middot; &ldquo;Est.&rdquo; = management estimate as stated in the report</p>' +
+        footer +
       "</div>"
     );
   }
 
-  function renderPharmaCards() {
-    var pc = PHARMACY_CONTENT;
-    var cur = pharmaState.cur;
-    var o = pc.icp[cur];
+  function renderTmplCards() {
+    if (!tmplContent) return "";
+    var cur = tmplState.cur;
+    var o = tmplContent.icp[cur];
     if (!o) return "";
     var ks = Object.keys(o.tabs);
-    if (pharmaState.tab >= ks.length) pharmaState.tab = 0;
-    var tabKey = ks[pharmaState.tab];
-    var icpBtns = Object.keys(pc.icp).map(function (k) {
+    if (tmplState.tab >= ks.length) tmplState.tab = 0;
+    var tabKey = ks[tmplState.tab];
+    var icpBtns = Object.keys(tmplContent.icp).map(function (k) {
       return '<button class="pharma-tab ' + (k === cur ? "on" : "") + '" type="button" data-action="pharma-icp" data-code="' + k + '">' + esc(k) + "</button>";
     }).join("");
     var tabBtns = ks.map(function (k, i) {
-      return '<button class="pharma-tab ' + (i === pharmaState.tab ? "on" : "") + '" type="button" data-action="pharma-subtab" data-idx="' + i + '">' + esc(k) + "</button>";
+      return '<button class="pharma-tab ' + (i === tmplState.tab ? "on" : "") + '" type="button" data-action="pharma-subtab" data-idx="' + i + '">' + esc(k) + "</button>";
     }).join("");
     return '<div class="pharma-tabs">' + icpBtns + '</div>' +
       '<div class="pharma-card-name"><b>' + esc(cur) + ' &middot; ' + esc(o.n) + '</b></div>' +
@@ -964,10 +976,10 @@
       o.tabs[tabKey];
   }
 
-  function bindPharmaCards() {
+  function bindTmplCards() {
     var host = document.getElementById("pharma-cards");
     if (!host) return;
-    host.innerHTML = renderPharmaCards();
+    host.innerHTML = renderTmplCards();
   }
 
   /* ------------------------------------------------------------------------
@@ -1578,7 +1590,7 @@
     setCrumb(route);
     document.title = "AKIJ Resource | " + (route.page === "sbu" && sbuById(route.param) ? sbuById(route.param).name : (route.page.charAt(0).toUpperCase() + route.page.slice(1)));
     bindPageEvents();
-    bindPharmaCards();
+    bindTmplCards();
     closeSidebar();
     window.scrollTo(0, 0);
   }
@@ -1729,15 +1741,15 @@
       }
       if (action === "pharma-icp") {
         event.preventDefault();
-        pharmaState.cur = actionEl.getAttribute("data-code");
-        pharmaState.tab = 0;
-        bindPharmaCards();
+        tmplState.cur = actionEl.getAttribute("data-code");
+        tmplState.tab = 0;
+        bindTmplCards();
         return;
       }
       if (action === "pharma-subtab") {
         event.preventDefault();
-        pharmaState.tab = parseInt(actionEl.getAttribute("data-idx"), 10) || 0;
-        bindPharmaCards();
+        tmplState.tab = parseInt(actionEl.getAttribute("data-idx"), 10) || 0;
+        bindTmplCards();
         return;
       }
       if (action === "open-sbu") {
