@@ -766,7 +766,7 @@
     var commonGaps = dimStats.map(function (stat) {
       return (
         '<div class="dimension-row">' +
-          '<div class="dimension-head"><strong>' + esc(stat.dim.label) + '</strong><span class="dimension-score ' + (stat.gap === 0 ? "s1" : stat.full >= 5 ? "s05" : "s0") + '">' + stat.gap + " of 9</span></div>" +
+          '<div class="dimension-head"><strong>' + esc(stat.dim.label) + '</strong><span class="dimension-score ' + (stat.gap === 0 ? "s1" : stat.full >= Math.ceil(D.sbus.length / 2) ? "s05" : "s0") + '">' + stat.gap + " of " + D.sbus.length + "</span></div>" +
           '<div class="dimension-bar"><i style="width:' + (stat.full / D.sbus.length * 100) + '%;background:var(--green)"></i></div>' +
           '<p class="dimension-note">' + stat.full + " fully evidenced, " + stat.part + " partial, " + stat.miss + " missing. " + esc(stat.dim.description) + "</p>" +
         "</div>"
