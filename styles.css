@@ -1472,10 +1472,15 @@ table {
 .focus-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--card);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
   transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -2658,6 +2663,10 @@ pre.code .s {
 /* --------------------------------------------------------------------------
    Modal
    -------------------------------------------------------------------------- */
+
+body.modal-open {
+  overflow: hidden;
+}
 
 .modal-backdrop {
   position: fixed;
