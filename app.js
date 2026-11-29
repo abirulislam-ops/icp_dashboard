@@ -698,7 +698,7 @@
 
     var nav = '<nav class="doc-nav"><div class="doc-nav-inner">' +
       sections.map(function (sec) {
-        return '<a href="#' + sec.id + '">' + esc(shortTitle(sec.title)) + '</a>';
+        return '<button class="doc-nav-link" type="button" data-action="doc-scroll" data-target="' + sec.id + '">' + esc(shortTitle(sec.title)) + '</button>';
       }).join("") +
       '</div></nav>';
 
@@ -1638,6 +1638,12 @@
         $$(".icp-tab-panel").forEach(function (p) {
           p.classList.toggle("on", p.getAttribute("data-idx") === idx);
         });
+        return;
+      }
+      if (action === "doc-scroll") {
+        event.preventDefault();
+        var target = document.getElementById(actionEl.getAttribute("data-target"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       if (action === "open-sbu") {

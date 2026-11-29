@@ -3855,7 +3855,8 @@ body.modal-open {
   scrollbar-width: thin;
 }
 
-.doc-nav a {
+.doc-nav a,
+.doc-nav .doc-nav-link {
   flex: 0 0 auto;
   white-space: nowrap;
   text-decoration: none;
@@ -3866,9 +3867,11 @@ body.modal-open {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--card);
+  cursor: pointer;
 }
 
-.doc-nav a:hover {
+.doc-nav a:hover,
+.doc-nav .doc-nav-link:hover {
   border-color: var(--gold);
   color: var(--ink);
 }
