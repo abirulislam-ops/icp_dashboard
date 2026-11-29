@@ -3975,3 +3975,49 @@ body.modal-open {
   font-weight: 700;
   color: var(--ink);
 }
+
+/* ICP profile tabs */
+.icp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.icp-tab {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.icp-tab:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.icp-tab.on {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+.icp-tab-panel {
+  display: none;
+}
+
+.icp-tab-panel.on {
+  display: block;
+}
+
+.icp-tab-panel-title {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy-2);
+  margin: 0 0 10px;
+}

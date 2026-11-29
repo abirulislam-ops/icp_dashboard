@@ -680,9 +680,10 @@
     });
 
     return sections.map(function (sec) {
-      var body = /RACI|Roles\s*&\s*Accountability/i.test(sec.title)
-        ? renderRaciTable(sec.blocks)
-        : renderDocBlocks(sec.blocks);
+      var body;
+      if (/RACI|Roles\s*&\s*Accountability/i.test(sec.title)) body = renderRaciTable(sec.blocks);
+      else if (/^4\.\s+ICP Profile Cards/i.test(sec.title)) body = renderIcpTabs(sec.blocks);
+      else body = renderDocBlocks(sec.blocks);
       return '<section class="doc-section"><h3 class="doc-section-title">' + icon(sectionIcon(sec.title)) + esc(sec.title) + '</h3><div class="doc-section-body">' + body + '</div></section>';
     }).join("");
   }
@@ -742,6 +743,38 @@
     if (/^C\b/.test(t)) return "raci-c";
     if (/^I\b/.test(t)) return "raci-i";
     return "";
+  }
+
+  function renderIcpTabs(blocks) {
+    var cards = [];
+    var cur = null;
+    blocks.forEach(function (b) {
+      if (b.t === "h" && b.level === 2) {
+        if (cur) cards.push(cur);
+        cur = { title: b.text, blocks: [] };
+      } else if (cur) {
+        cur.blocks.push(b);
+      }
+    });
+    if (cur) cards.push(cur);
+    if (cards.length <= 1) return renderDocBlocks(blocks);
+
+    var tabs = cards.map(function (c, i) {
+      var m = c.title.match(/ICP-\d+/);
+      var label = m ? m[0] : c.title.replace(/^\d+[A-Z]\.\s*/, "");
+      return '<button class="icp-tab ' + (i === 0 ? "on" : "") + '" type="button" data-action="icp-tab" data-idx="' + i + '">' + esc(label) + "</button>";
+    }).join("");
+
+    var panels = cards.map(function (c, i) {
+      return (
+        '<div class="icp-tab-panel ' + (i === 0 ? "on" : "") + '" data-idx="' + i + '">' +
+          '<h4 class="icp-tab-panel-title">' + esc(c.title) + "</h4>" +
+          renderDocBlocks(c.blocks) +
+        "</div>"
+      );
+    }).join("");
+
+    return '<div class="icp-tabs">' + tabs + "</div>" + panels;
   }
 
   function renderSbuDetail(id) {
@@ -1560,6 +1593,17 @@
       if (action === "open-icp") {
         event.preventDefault();
         openIcpModal(actionEl.getAttribute("data-sbu"), actionEl.getAttribute("data-code"));
+        return;
+      }
+      if (action === "icp-tab") {
+        event.preventDefault();
+        var idx = actionEl.getAttribute("data-idx");
+        $$(".icp-tab").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-idx") === idx);
+        });
+        $$(".icp-tab-panel").forEach(function (p) {
+          p.classList.toggle("on", p.getAttribute("data-idx") === idx);
+        });
         return;
       }
       if (action === "open-sbu") {
