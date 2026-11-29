@@ -49,12 +49,23 @@
     return '<svg class="' + (className || "icon") + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
   }
 
-  function scoreOf(sbu) {
-    var values = Object.keys(sbu.dimensions).map(function (key) {
-      return sbu.dimensions[key].s;
+  var QUALITY_DIMS = ["ownership", "register", "depth", "prioritisation", "execution", "validation"];
+  var DATA_DIMS = ["sizing", "revenue", "economics", "evidence"];
+
+  function dimScore(sbu, keys) {
+    var total = 0;
+    keys.forEach(function (key) {
+      total += sbu.dimensions[key].s;
     });
-    var total = values.reduce(function (sum, value) { return sum + value; }, 0);
-    return Math.round((total / values.length) * 100);
+    return Math.round((total / keys.length) * 100);
+  }
+
+  function scoreOf(sbu) {
+    return dimScore(sbu, QUALITY_DIMS);
+  }
+
+  function dataScoreOf(sbu) {
+    return dimScore(sbu, DATA_DIMS);
   }
 
   function statusFor(score) {
@@ -66,7 +77,7 @@
 
   function hasDataGap(sbu) {
     // A "Data Gap" means the brand custodian supplied no revenue figure at all.
-    return /evidence required|not provided|not set|not disclosed|not stated|not populated/i
+    return /no data provided|evidence required|not provided|not set|not disclosed|not stated|not populated/i
       .test(String(sbu.revenueTarget || ""));
   }
 
@@ -142,8 +153,6 @@
 
     return {
       submitted: D.sbus.length,
-      total: D.meta.totalSbus,
-      pending: D.pending.length,
       average: average,
       counts: counts,
       icps: icps,
@@ -348,9 +357,9 @@
           '<span class="hero-eyebrow">ICP Management System &middot; ' + esc(D.meta.cycle) + "</span>" +
           "<h1>Who each SBU serves -<br>and <em>how ready</em> the answer is.</h1>" +
           "<p>A portfolio view of the " + stats.submitted + " SBU ideal customer profile submissions received for FY2026-27. " +
-            "Every submission is assessed on the same ten dimensions, so completeness, evidence and decision-readiness can be compared - not just document length.</p>" +
+            "Every submission is assessed on the same six profile-quality dimensions, so completeness, evidence and decision-readiness can be compared - not just document length.</p>" +
           '<div class="hero-meta">' +
-            '<span class="hero-tag"><b>' + stats.submitted + '</b> of ' + stats.total + ' SBUs submitted</span>' +
+            '<span class="hero-tag"><b>' + stats.submitted + '</b> SBUs submitted</span>' +
             '<span class="hero-tag"><b>' + stats.icps + '</b> ICPs mapped</span>' +
             '<span class="hero-tag"><b>' + stats.tier1 + '</b> Tier 1 / priority</span>' +
             '<span class="hero-tag">Updated <b>29 Nov 2026</b></span>' +
@@ -360,16 +369,16 @@
           ring(stats.average, { label: "portfolio" }) +
           '<div class="hero-side-caption">' +
             "<strong>" + stats.average + "% average completeness</strong>" +
-            "<span>Equal-weighted across 10 dimensions and " + stats.submitted + " submissions</span>" +
+            "<span>Equal-weighted across 6 quality dimensions and " + stats.submitted + " submissions</span>" +
           "</div>" +
         "</div>" +
       "</section>" +
 
       '<div class="kpi-grid">' +
-        kpi("layers", "SBUs submitted", stats.submitted + "<small>/" + stats.total + "</small>", Math.round(stats.submitted / stats.total * 100) + "% of the portfolio; <b>" + stats.pending + "</b> still pending") +
+        kpi("layers", "SBUs submitted", String(stats.submitted), "All " + stats.submitted + " SBUs have submitted their ICP pack") +
         kpi("users", "ICPs mapped", String(stats.icps), (stats.icps - stats.enablers) + " commercial + " + stats.enablers + " enabling audience") +
         kpi("target", "Tier 1 / priority", String(stats.tier1), "Across <b>" + stats.tier1Sbus + "</b> SBUs; AIR has none today") +
-        kpi("check-square", "Average completeness", stats.average + "<small>%</small>", "Equal-weighted, 10 dimensions per SBU") +
+        kpi("check-square", "Average completeness", stats.average + "<small>%</small>", "Equal-weighted, 6 quality dimensions per SBU") +
         kpi("alert", "Need action", String(stats.below70), "<b>" + stats.counts.incomplete + " incomplete</b> + <b>" + stats.counts.partial + " partial</b>") +
       "</div>" +
 
@@ -383,7 +392,7 @@
             '<div class="status-bar" role="img" aria-label="Submission status distribution">' + statusSegments + "</div>" +
             '<p class="status-caption">' + stats.submitted + " submissions: " + stats.counts.complete + " complete, " +
               stats.counts.substantial + " substantially complete, " + stats.counts.partial + " partial and " +
-              stats.counts.incomplete + " incomplete. " + stats.pending + " SBUs have not submitted.</p>" +
+              stats.counts.incomplete + " incomplete.</p>" +
           "</div>" +
           '<div class="status-legend">' + legend + "</div>" +
         "</div>" +
@@ -419,10 +428,10 @@
           '<div class="card card-pad">' +
             '<div class="card-head"><div><h3>How to read this dashboard</h3><p>Method, status and source</p></div>' + icon("info") + "</div>" +
             '<div class="check-list">' +
-              '<div class="check-item good">' + icon("check") + "<span><b>10 dimensions, equal weight.</b> Each is scored 0 (missing), 0.5 (partial) or 1 (evidenced). The percentage is the weighted total.</span></div>" +
+              '<div class="check-item good">' + icon("check") + "<span><b>6 quality dimensions, equal weight.</b> Each is scored 0 (missing), 0.5 (partial) or 1 (evidenced). The percentage is the weighted total.</span></div>" +
               '<div class="check-item good">' + icon("check") + "<span><b>Status tiers.</b> Complete is 85%+, substantially complete 70-84%, partial 50-69% and incomplete below 50%.</span></div>" +
               '<div class="check-item good">' + icon("check") + "<span><b>Not a substitute for approval.</b> A complete document still needs Sales Head review and SBU Head endorsement. Sign-off is a scored dimension.</span></div>" +
-              '<div class="check-item good">' + icon("check") + "<span><b>Source.</b> " + stats.submitted + " ICP submissions received by 29 November 2026. The " + stats.pending + " pending SBUs are tracked in the submission tracker.</span></div>" +
+              '<div class="check-item good">' + icon("check") + "<span><b>Source.</b> " + stats.submitted + " ICP submissions received by 29 November 2026.</span></div>" +
             "</div>" +
             '<p class="small muted" style="margin-top:14px">Data is presented on each SBU\'s stated basis. Revenue figures are not summed across SBUs because GMV, net revenue, invoiced revenue and ABP revenue are not comparable.</p>' +
           "</div>" +
@@ -546,44 +555,94 @@
      SBU detail
      ------------------------------------------------------------------------ */
 
-  function renderFullDocument(sbu) {
+  function icpCard(icp) {
+    return (
+      '<article class="icp-card">' +
+        '<header class="icp-card-head">' +
+          '<div class="icp-card-code">' + esc(icp.code) + "</div>" +
+          '<h3 class="icp-card-title">' + esc(icp.name) + "</h3>" +
+          '<div class="icp-card-badges">' + badgeType(icp.type) + badgeTier(icp) + badgeEvidence(icp.evidence) + "</div>" +
+        "</header>" +
+        '<div class="icp-card-grid">' +
+          modalField("Segment", icp.segment) +
+          modalField("FY27 revenue", icp.revenue) +
+          modalField("Revenue share", icp.share) +
+          modalField("Growth / role", icp.growth) +
+        "</div>" +
+        '<div class="icp-card-section"><h4>Hero products</h4><p>' + esc(icp.hero) + "</p></div>" +
+        '<div class="icp-card-section"><h4>Key offer</h4><p>' + esc(icp.offer) + "</p></div>" +
+      "</article>"
+    );
+  }
+
+  function renderDocField(f) {
+    var vals = (f.values || []).map(function (v) { return esc(v); }).join(" ");
+    if (!f.label && !vals) return "";
+    if (!f.label) return '<p class="icp-detail-para">' + vals + "</p>";
+    if (!vals) return '<p class="icp-detail-para icp-detail-label">' + esc(f.label) + "</p>";
+    return (
+      '<div class="icp-detail-field">' +
+        '<span class="icp-detail-key">' + esc(f.label) + "</span>" +
+        '<span class="icp-detail-val">' + vals + "</span>" +
+      "</div>"
+    );
+  }
+
+  function renderDetailedProfile(sbu) {
     var fp = (typeof FULL_PROFILES !== "undefined" && FULL_PROFILES[sbu.code]) || null;
-    if (!fp || !fp.available || !fp.blocks || !fp.blocks.length) {
-      return (
-        '<div class="empty-state">' + icon("file") +
-          "<h3>Full document not available</h3>" +
-          "<p>The source document could not be fetched. It must be shared &ldquo;Anyone with the link&rdquo;, then re-run <code>fetch-sources.js</code> and <code>build-full.js</code>.</p>" +
-        "</div>"
-      );
-    }
-    var html = "";
+    if (!fp || !fp.available || !fp.blocks) return "";
+    var blocks = fp.blocks;
+    var cards = [];
+    var inSection = false;
     var started = false;
-    fp.blocks.forEach(function (block) {
+    var curCard = null;
+    var curSub = null;
+
+    blocks.forEach(function (b) {
       if (!started) {
-        if (block.t === "h" && /Executive Summary/i.test(block.text)) started = true;
+        if (b.t === "h" && /^Executive Summary/i.test(b.text) && !/\s+\d+$/.test(b.text)) started = true;
         if (!started) return;
       }
-      if (block.t === "h") html += docHeading(block);
-      else html += docField(block);
+      if (b.t === "h" && b.level === 1) {
+        if (/^4\.\s+ICP Profile Cards/i.test(b.text) && !/\s+\d+$/.test(b.text)) inSection = true;
+        else if (inSection) inSection = false;
+        return;
+      }
+      if (!inSection) return;
+      if (b.t === "h" && b.level === 2) {
+        if (curCard) cards.push(curCard);
+        curCard = { title: b.text, sections: [] };
+        curSub = null;
+        return;
+      }
+      if (b.t === "h" && b.level === 3) {
+        if (!curCard) return;
+        curSub = { title: b.text, fields: [] };
+        curCard.sections.push(curSub);
+        return;
+      }
+      if (b.t === "f" && curCard && curSub) curSub.fields.push(b);
     });
-    return '<div class="doc">' + html + "</div>";
+    if (curCard) cards.push(curCard);
+    if (!cards.length) return "";
+    return '<div class="icp-detail-grid">' + cards.map(renderIcpDetailCard).join("") + "</div>";
   }
 
-  function docHeading(block) {
-    var cls = block.level === 1 ? "doc-h1" : block.level === 2 ? "doc-h2" : "doc-h3";
-    return '<div class="' + cls + '">' + esc(block.text) + "</div>";
-  }
-
-  function docField(block) {
-    var vals = (block.values || []).map(function (v) { return esc(v); }).join("<br>");
-    if (!block.label && !vals) return "";
-    if (!block.label) return '<p class="doc-para">' + vals + "</p>";
-    if (!vals) return '<p class="doc-para doc-label-only">' + esc(block.label) + "</p>";
+  function renderIcpDetailCard(card) {
+    var body = card.sections.map(function (sec) {
+      var fields = sec.fields.map(renderDocField).join("");
+      return (
+        '<div class="icp-detail-sub">' +
+          '<h4 class="icp-detail-sub-title">' + esc(sec.title) + "</h4>" +
+          '<div class="icp-detail-fields">' + fields + "</div>" +
+        "</div>"
+      );
+    }).join("");
     return (
-      '<div class="doc-row">' +
-        '<div class="doc-label">' + esc(block.label) + "</div>" +
-        '<div class="doc-value">' + vals + "</div>" +
-      "</div>"
+      '<article class="icp-detail-card">' +
+        '<h3 class="icp-detail-title">' + esc(card.title) + "</h3>" +
+        body +
+      "</article>"
     );
   }
 
@@ -594,7 +653,13 @@
     var score = scoreOf(sbu);
     var status = statusFor(score);
 
-    var fullDoc = renderFullDocument(sbu);
+    var icpCards = sbu.icps.length
+      ? '<div class="icp-grid">' + sbu.icps.map(icpCard).join("") + "</div>"
+      : emptyState("No ICPs defined", "This SBU has not yet defined its ideal customer profiles.");
+    var detailedProfile = renderDetailedProfile(sbu);
+    var actions = sbu.nextActions.map(function (item) {
+      return '<div class="number-item">' + esc(item) + "</div>";
+    }).join("");
 
     return (
       '<a class="back-link" href="#/overview">' + icon("arrow-left") + "Back to overview</a>" +
@@ -630,8 +695,19 @@
       '<p class="revenue-note">' + esc(sbu.revenueNote) + "</p>" +
 
       '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">Full ICP document</h2><p class="section-note">The complete source document, rendered in the dashboard. ' + sbu.icps.length + " ICPs &middot; " + esc(sbu.sourceDoc) + '.</p></div></div>' +
-        '<div class="card card-pad doc-card">' + fullDoc + "</div>" +
+        '<div class="section-head"><div><h2 class="section-title">ICP profiles</h2><p class="section-note">' + sbu.icps.length + " ICPs &middot; " + esc(sbu.sourceDoc) + '. Tiers are shown as submitted.</p></div></div>' +
+        icpCards +
+      "</section>" +
+
+      (detailedProfile ? '<section class="section">' +
+        '<div class="section-head"><div><h2 class="section-title">Detailed ICP profile</h2><p class="section-note">Demographics, psychographics, needs and decision journey for each ICP.</p></div></div>' +
+        detailedProfile +
+      "</section>" : "") +
+
+      '<section class="section">' +
+        '<div class="split">' +
+          '<div class="card card-pad"><div class="card-head"><div><h3>Next actions</h3><p>What management should ask for next</p></div>' + icon("target") + '</div><div class="number-list">' + (actions || '<p class="small muted">None recorded.</p>') + "</div></div>" +
+        "</div>" +
       "</section>"
     );
   }
@@ -729,13 +805,21 @@
      ------------------------------------------------------------------------ */
 
   function renderGaps() {
-    var headerCells = ICP_DIMENSIONS.map(function (dim) {
+    var dimsFor = function (keys) {
+      return keys.map(function (key) {
+        return ICP_DIMENSIONS.filter(function (d) { return d.key === key; })[0];
+      });
+    };
+    var qualityDims = dimsFor(QUALITY_DIMS);
+
+    var headerCells = qualityDims.map(function (dim) {
       return '<th title="' + esc(dim.description) + '">' + esc(dim.short) + "</th>";
     }).join("");
 
     var rows = D.sbus.slice().sort(function (a, b) { return scoreOf(b) - scoreOf(a); }).map(function (sbu) {
       var score = scoreOf(sbu);
-      var cells = ICP_DIMENSIONS.map(function (dim) {
+      var dataScore = dataScoreOf(sbu);
+      var cells = qualityDims.map(function (dim) {
         var value = sbu.dimensions[dim.key];
         return '<td><span class="matrix-cell ' + scoreClass(value.s) + '" title="' +
           esc(dim.label + ": " + value.s + " - " + value.note) + '" aria-label="' +
@@ -746,11 +830,12 @@
           '<td class="matrix-sbu"><strong>' + esc(sbu.name) + "</strong><span>" + esc(sbu.code) + " &middot; " + sbu.icps.length + " ICPs</span></td>" +
           cells +
           '<td class="matrix-total"><b>' + score + "%</b>" + badgeStatus(score) + "</td>" +
+          '<td class="matrix-data" title="Data completeness - sizing, revenue, economics, evidence"><b>' + dataScore + "%</b></td>" +
         "</tr>"
       );
     }).join("");
 
-    var dimStats = ICP_DIMENSIONS.map(function (dim) {
+    var dimStats = qualityDims.map(function (dim) {
       var full = 0;
       var part = 0;
       var miss = 0;
@@ -810,13 +895,13 @@
       "</section>" : "") +
 
       '<div class="card card-pad" style="margin-bottom:18px">' +
-        '<div class="section-head" style="margin-bottom:10px"><div><h2 class="section-title" style="font-size:21px">Completeness matrix</h2><p class="section-note">Hover or tap a cell for the dimension note. OWN = submission &amp; ownership, REG = ICP register, DEP = profile depth, SIZ = market sizing, REV = revenue allocation, ECO = customer economics, EVD = evidence, PRI = prioritisation, EXE = execution, VAL = validation.</p></div></div>' +
-        '<div class="matrix-wrap"><table class="matrix"><thead><tr><th class="matrix-sbu-head">SBU</th>' + headerCells + "<th>Score</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+        '<div class="section-head" style="margin-bottom:10px"><div><h2 class="section-title" style="font-size:21px">Completeness matrix</h2><p class="section-note">Completeness is the six profile-quality dimensions (ownership, register, depth, prioritisation, execution, validation). Data completeness covers sizing, revenue, economics and evidence. Hover a cell for the note.</p></div></div>' +
+        '<div class="matrix-wrap"><table class="matrix"><thead><tr><th class="matrix-sbu-head">SBU</th>' + headerCells + "<th>Quality</th><th>Data</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
         '<div class="matrix-legend">' +
           '<span><i class="s1"></i> 1.0 - evidenced</span>' +
           '<span><i class="s05"></i> 0.5 - partial</span>' +
           '<span><i class="s0"></i> 0 - missing</span>' +
-          '<span><b>Score:</b> equal-weighted total of the ten dimensions</span>' +
+          '<span><b>Quality:</b> 6 profile dimensions. <b>Data:</b> sizing, revenue, economics, evidence.</span>' +
         "</div>" +
       "</div>" +
 
@@ -841,7 +926,7 @@
 
       '<section class="section">' +
         '<div class="card card-pad">' +
-          '<div class="card-head"><div><h3>How the score works</h3><p>Ten dimensions, equal weight, transparent rules</p></div>' + icon("info") + "</div>" +
+          '<div class="card-head"><div><h3>How the score works</h3><p>Six quality dimensions, equal weight, transparent rules</p></div>' + icon("info") + "</div>" +
           '<div class="grid grid-3">' +
             '<div class="panel"><b>0 - Missing</b><p class="small muted">No usable content, a blank template field or a claim with no evidence.</p></div>' +
             '<div class="panel"><b>0.5 - Partial</b><p class="small muted">The section exists but is incomplete, estimated without a source, or not reconciled.</p></div>' +
@@ -1204,8 +1289,7 @@
   function setCrumb(route) {
     var labels = {
       overview: "Portfolio overview",
-      gaps: "Gap analysis",
-      tracker: "Submission tracker"
+      gaps: "Gap analysis"
     };
     if (route.page === "sbu") {
       var sbu = sbuById(route.param);
@@ -1233,7 +1317,6 @@
     if (route.page === "overview") html = renderOverview();
     else if (route.page === "sbu") html = renderSbuDetail(route.param);
     else if (route.page === "gaps") html = renderGaps();
-    else if (route.page === "tracker") html = renderTracker();
     else html = notFound("The page you asked for does not exist.");
 
     app.innerHTML = html;
@@ -1436,13 +1519,11 @@
   function init() {
     var stats = portfolioStats();
     var navSubmitted = document.getElementById("navSubmitted");
-    var navPending = document.getElementById("navPending");
     if (navSubmitted) navSubmitted.textContent = stats.submitted;
-    if (navPending) navPending.textContent = stats.pending;
     renderSbuNav();
 
     var cycleProgress = document.getElementById("cycleProgress");
-    if (cycleProgress) cycleProgress.textContent = "Cycle 1 \u00b7 " + stats.submitted + " of " + stats.total + " SBUs submitted";
+    if (cycleProgress) cycleProgress.textContent = "Cycle 1 \u00b7 " + stats.submitted + " SBUs submitted";
 
     if (menuBtn) {
       menuBtn.addEventListener("click", function () {

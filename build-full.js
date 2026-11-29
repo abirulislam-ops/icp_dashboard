@@ -25,6 +25,19 @@ function headingLevel(t) {
   return 0;
 }
 
+function normalizeRaw(text) {
+  return text
+    .replace(/\[Evidence required\]/g, "[No data Provided]")
+    .replace(/\[Confirm\]/g, "[No data Provided]")
+    .replace(/\[Not sized\]/g, "[No data Provided]")
+    .replace(/Not set until baseline/g, "[No data Provided]")
+    .replace(/Not provided/g, "[No data Provided]")
+    .replace(/Not disclosed/g, "[No data Provided]")
+    .replace(/Not stated/g, "[No data Provided]")
+    .replace(/Not populated/g, "[No data Provided]")
+    .replace(/Not sized/g, "[No data Provided]");
+}
+
 function parse(text) {
   const blocks = [];
   let cur = null;
@@ -89,7 +102,7 @@ for (const sbu of DASHBOARD_DATA.sbus) {
     profiles[sbu.code] = { available: false, blocks: [] };
     continue;
   }
-  const blocks = parse(fs.readFileSync(file, "utf8"));
+  const blocks = parse(normalizeRaw(fs.readFileSync(file, "utf8")));
   profiles[sbu.code] = { available: true, blocks };
   available += 1;
   console.log("PARSED " + sbu.code + "  " + sbu.name + "  (" + blocks.length + " blocks)");

@@ -3708,3 +3708,105 @@ body.modal-open {
     grid-column: 2;
   }
 }
+
+/* ==========================================================================
+   Detailed ICP profile components
+   ========================================================================== */
+
+.icp-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.icp-detail-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.icp-detail-title {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.icp-detail-sub {
+  margin-bottom: 14px;
+}
+
+.icp-detail-sub:last-child {
+  margin-bottom: 0;
+}
+
+.icp-detail-sub-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.icp-detail-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.icp-detail-field {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.icp-detail-field:last-child {
+  border-bottom: 0;
+}
+
+.icp-detail-key {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.icp-detail-val {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.icp-detail-para {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin: 4px 0;
+}
+
+.icp-detail-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .icp-detail-field {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.matrix-data {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--slate-soft);
+}
