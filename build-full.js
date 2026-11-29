@@ -89,12 +89,15 @@ function isHeaderCell(c) {
   const t = c.trim();
   if (!t) return true;
   if (/[.;:]$/.test(t)) return false;
-  if (/^(Y|N|-|—|Yes|No|Pass|Fail|N\/A|NA)$/i.test(t)) return false;
+  if (/^(Y|N|-|—|Yes|No|Pass|Fail|N\/A|NA|Pending)$/i.test(t)) return false;
   if (/^\d/.test(t) || /^[~\u2264\u2265<>]/.test(t)) return false;
   if (/^v\d+\.\d+/i.test(t)) return false;              // v1.0 (version)
-  if (/^\d{1,2}\/\d{1,2}\/\d{2,4}/.test(t)) return false; // 27/11/2026 (date)
+  if (/^\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(t)) return false; // 27/11/2026 (date)
   if (/^BDT|^Tk\s/i.test(t) || /^Est\./i.test(t)) return false;
   if (/ICP-\d/.test(t) || /^[A-Z]{2,8}-\d/.test(t)) return false;
+  // sign-off table data cells: "Role (Stage)" and "Name – Company"
+  if (/\((Prepared|Reviewed|Validated|Endorsed|Approved|Authorised)\)/i.test(t)) return false;
+  if (/\s[–—-]\s/.test(t)) return false;
   if (/^[A-Z0-9 &/()\-]{1,6}$/.test(t) && /[A-Z]{2}/.test(t) && !/[a-z]/.test(t)) return false;
   return t.length <= 40;
 }
