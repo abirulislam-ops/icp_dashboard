@@ -1936,6 +1936,29 @@ table {
   background: var(--line);
 }
 
+.source-row {
+  margin-top: 10px;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}
+
+.source-link .icon {
+  width: 14px;
+  height: 14px;
+}
+
 .meta-item {
   padding: 13px 15px;
   background: var(--card);
