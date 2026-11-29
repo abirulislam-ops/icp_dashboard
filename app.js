@@ -857,6 +857,9 @@
     if (sbu.id === "essential" && typeof ESSENTIAL_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, ESSENTIAL_CONTENT);
     }
+    if (sbu.id === "ispat" && typeof ISPAT_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, ISPAT_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
