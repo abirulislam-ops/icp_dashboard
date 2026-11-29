@@ -1,0 +1,11 @@
+# Internal source materials - do not publish to GitHub
+Resources/
+*.doc
+*.docx
+*.pdf
+AKIJ_Resource_ICP_Playbook_template.html
+pending.json
+
+# Local scratch
+*.log
+.DS_Store
