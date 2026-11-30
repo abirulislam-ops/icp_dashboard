@@ -3417,8 +3417,19 @@ body.modal-open {
 }
 
 .sbu-nav-name {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sbu-nav-rev {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted, rgba(148, 163, 184, 0.75));
+  margin-left: 4px;
   white-space: nowrap;
 }
 
@@ -3697,6 +3708,17 @@ body.modal-open {
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--red);
+}
+
+.data-gap-info p.data-gap-erp {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.data-gap-info p.data-gap-erp b {
+  color: var(--green);
 }
 
 @media (max-width: 760px) {

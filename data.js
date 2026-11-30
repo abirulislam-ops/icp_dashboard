@@ -109,6 +109,8 @@ const DASHBOARD_DATA = {
       revenueActual: "BDT 31.75 Cr net (FY25-26)",
       revenueTarget: "BDT 88.0 Cr (FY27 Est.)",
       revenueNote: "Gross margin 19.0%; net margin 11.6%. FY27 target is an annualised Jul-Oct 2026 run-rate estimate and should be re-based after Q2 actuals.",
+      revenueDb: "BDT 49.4 Cr (FY25-26, ERP)",
+      revenueValue: 49.4,
       dimensions: {
         ownership: { s: 1, note: "Custodian, reviewer, version and date present. All five sign-off fields are blank." },
         register: { s: 1, note: "Three mutually exclusive B2C ICPs; two Tier 1; 100% of target allocated." },
@@ -219,6 +221,8 @@ const DASHBOARD_DATA = {
       revenueActual: "BDT 137.80 Cr (FY25-26)",
       revenueTarget: "BDT 402.14 Cr (FY26-27)",
       revenueNote: "All invoiced revenue sits with ICP-02 dealers. The end-buyer split is an estimate by product family; retailers carry the same goods at transfer price (secondary ~BDT 437.11 Cr).",
+      revenueDb: "BDT 136.7 Cr (FY25-26, ERP)",
+      revenueValue: 136.7,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian, reviewer and version named. Sign-off block is blank and the document is still a draft." },
         register: { s: 1, note: "Five coded ICPs, two B2C and three B2B, mutually exclusive by buyer role." },
@@ -357,6 +361,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "BDT 324.0 Cr GMV / BDT 21.11 Cr net revenue",
       revenueNote: "GMV and net revenue reconcile exactly to the approved FY27 budget. The ICP split is an estimate anchored on a 35% agent channel and a 90:10 ticket-to-holiday mix.",
+      revenueDb: "BDT 2.9 Cr (FY25-26, ERP)",
+      revenueValue: 2.9,
       dimensions: {
         ownership: { s: 1, note: "Custodian, SBU head, finance reviewer, version and date are named." },
         register: { s: 1, note: "Five coded ICPs, two B2C and three B2B, aligned to the approved strategy." },
@@ -496,6 +502,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "BDT 5.00 Cr (FY27 ARR, Proposed split)",
       revenueNote: "Split: headhunting and staffing BDT 4.00 Cr, Learning Lab BDT 0.60 Cr, job posting BDT 0.40 Cr. Unit prices and shares are Proposed.",
+      revenueDb: "BDT 0.25 Cr (FY25-26, ERP)",
+      revenueValue: 0.25,
       dimensions: {
         ownership: { s: 1, note: "Custodian, CBO and document owner named; version and date present." },
         register: { s: 1, note: "Four ICPs, two B2B and two B2C, coded and mutually exclusive." },
@@ -619,6 +627,8 @@ const DASHBOARD_DATA = {
       revenueActual: "Tk 10.70 Cr DDM 2025 retail value (last full year)",
       revenueTarget: "Tk 107.12 Cr approved FY27 target (conflicts with Tk 46.48 Cr + 3.50 Cr Updated IS)",
       revenueNote: "The target conflict must be reconciled by Finance before the ICP allocation can be treated as a plan. The FY27 ICP split is illustrative and follows the 2025 mix.",
+      revenueDb: "BDT 4.6 Cr (FY25-26, ERP)",
+      revenueValue: 4.6,
       dimensions: {
         ownership: { s: 1, note: "Custodian, CBO, marketing reviewer, version and date named." },
         register: { s: 1, note: "Four coded ICPs, three B2C and one B2B; a cohort rule makes them exclusive." },
@@ -743,6 +753,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "BDT 58.66 Cr incl. VAT (BDT 51.01 Cr net), Aug 2026-Jun 2027",
       revenueNote: "ICP split 36.96 + 20.53 + 0.00 = 57.49 Cr (98.0%). The Dealer channel (BDT 1.17 Cr) is not an ICP.",
+      revenueDb: "BDT 0 Cr (not yet booked)",
+      revenueValue: 0,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian and reviewer roles named; submission date and document owner are placeholders." },
         register: { s: 1, note: "Three B2B ICPs aligned to ABP profit centres; 98% revenue coverage." },
@@ -854,6 +866,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "All revenue, offer cost and margin fields are marked [No data Provided]. The ICP set cannot be tied to the BPL annual target.",
+      revenueDb: "BDT 21.9 Cr (FY25-26, ERP)",
+      revenueValue: 21.9,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian and HOB named; no SBU Head endorsement or accountable document owner." },
         register: { s: 1, note: "Three B2B ICPs by industry, coded and mutually exclusive." },
@@ -962,6 +976,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "Public-source baseline only. No revenue, margin or patient counts are fabricated; all commercial validation is pending.",
+      revenueDb: "BDT 0.08 Cr (FY25-26, ERP)",
+      revenueValue: 0.08,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian named; SBU head and all approvers are to be confirmed." },
         register: { s: 1, note: "Three ICPs, two B2C and one B2B, clearly separated and coded." },
@@ -1071,6 +1087,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "No approved FY26/27 target or customer-level revenue allocation. The separate Akij Cement December 2026 plan must not be substituted.",
+      revenueDb: "BDT 365.2 Cr (FY25-26, ERP)",
+      revenueValue: 365.2,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian and SBU head named; document owner is TBC and sign-off is blank." },
         register: { s: 1, note: "Five commercial ICPs plus one enabling audience, coded and tiered." },
@@ -1220,6 +1238,8 @@ const DASHBOARD_DATA = {
       revenueActual: "BDT 112.79 Cr secondary (Jan–May 2026)",
       revenueTarget: "BDT 300.0 Cr (Est., FY27)",
       revenueNote: "Annualised run-rate BDT 270.7 Cr + 10.8% growth; SBU to confirm against the approved business plan. Institutional and export ICPs are covered within this submission.",
+      revenueDb: "BDT 3,235.3 Cr (FY25-26, ERP)",
+      revenueValue: 3235.3,
       dimensions: {
         ownership: { s: 1, note: "Custodian named and signed, version history v0.9→v1.0, date and status; reviewers and approvers still to sign." },
         register: { s: 1, note: "Six ICPs (2 B2C, 2 channel B2B, 2 demand B2B), coded AEL-ICP-01..06; channel ICPs excluded to prevent double count." },
@@ -1293,6 +1313,8 @@ const DASHBOARD_DATA = {
       revenueActual: "BDT 1,000 Cr (FY25-26, +11% Est.)",
       revenueTarget: "BDT 1,200 Cr (+20%)",
       revenueNote: "Gross margin 21% (Est.); ~9% value share, No.4 in Bangladesh. 5 ICPs cover 100% of the target.",
+      revenueDb: "BDT 1,324.2 Cr (FY25-26, ERP)",
+      revenueValue: 1324.2,
       dimensions: {
         ownership: { s: 1, note: "Custodian named, version history v0.1→v1.0, date and status; sign-off pending." },
         register: { s: 1, note: "Five ICPs (4 B2B, 1 B2C), coded AIL-ICP-01..05; 100% revenue coverage and mutually exclusive." },
@@ -1362,6 +1384,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "43.92M bags / 2.196M MT (+25.5%); BDT [No data Provided]",
       revenueNote: "Enterprise (ICP-01) Est. BDT 2,026.90 Cr at Jan-26 landing price; the official BDT target was not supplied.",
+      revenueDb: "BDT 1,968.7 Cr (FY25-26, ERP)",
+      revenueValue: 1968.7,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian and SBU Head named, v1.0; the sign-off table is entirely blank." },
         register: { s: 1, note: "Six ICPs (1 B2C, 5 B2B), coded CEM-ICP-01..06; ICP-01 + ICP-06 = 100% of billed volume." },
@@ -1432,6 +1456,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "Market research sections partially completed (TAM, trends, competitors from public sources); the ICP register, revenue plan, scoring and gap register remain empty.",
+      revenueDb: "BDT 14.7 Cr (FY25-26, ERP)",
+      revenueValue: 14.7,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian and SBU Head named, v1.0 and date; period placeholder and most fields unfilled." },
         register: { s: 0, note: "No ICPs defined — the ICP register is a blank template." },
@@ -1487,6 +1513,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "Proposed ICP split 30/25/45; the FY27 SBU target is not in the tracker.",
+      revenueDb: "BDT 0 Cr (not yet booked)",
+      revenueValue: 0,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian named (two names inconsistent), SBU Head and endorser named; sign-off pending." },
         register: { s: 1, note: "Three ICPs (2 B2C, 1 B2B), coded BNZ-ICP-01..03 and tiered." },
@@ -1555,6 +1583,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "No live financial or customer figures supplied; product facts come from the iBOS knowledge base.",
+      revenueDb: "BDT 24.9 Cr (FY25-26, ERP)",
+      revenueValue: 24.9,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian and SBU Head named, v1.1; Head of Sales and MD [No data Provided]; sign-off pending." },
         register: { s: 0.5, note: "Four coded B2B product ICPs (IBOS-ICP-01..04); tiers and revenue coverage deferred." },
@@ -1622,6 +1652,8 @@ const DASHBOARD_DATA = {
       revenueActual: "[No data Provided]",
       revenueTarget: "[No data Provided]",
       revenueNote: "Pre-launch year. No project inventory, unit mix or price list yet; all revenue and economics fields are [No data Provided]. Three illustrative concept projects; ICP-04 (landowner / JV partner) flagged for evaluation after research.",
+      revenueDb: "BDT 0 Cr (pre-launch; no ERP BU)",
+      revenueValue: 0,
       dimensions: {
         ownership: { s: 0.5, note: "Custodian, version and date present. SBU Head and all approvers are [To be confirmed]." },
         register: { s: 1, note: "Three coded ICPs (2 B2C, 1 B2B), mutually exclusive and tiered; ICP-04 deferred." },
@@ -1716,8 +1748,8 @@ const DASHBOARD_DATA = {
   portfolioNotes: [
     {
       tag: "Revenue",
-      title: "Revenue discipline is the biggest divide",
-      body: "Seven of fifteen SBUs cannot state a FY27 target by ICP (BPL, Mediplex, Readymix, ACCL, Automobile, Benzol and iBOS), and ORCA carries two conflicting targets. The rest reconcile to a budget, ABP or run-rate - the difference between a plan and a profile."
+      title: "ERP now supplies the revenue every submission was missing",
+      body: "Eight SBUs supplied no revenue figure in their ICP submission (BPL, Mediplex, Readymix, Cement, Automobile, Benzol, iBOS and APDL). The ERP fixes that at FY25-26 actuals: Readymix BDT 365.2 Cr, BPL 21.9 Cr, iBOS 24.9 Cr and Automobile 14.7 Cr are real businesses, not blanks. Only three show no booked revenue - Benzol and Mediquip (not yet live) and APDL (pre-launch). The open gap is no longer the total; it is the missing ICP-level allocation and FY27 target by customer."
     },
     {
       tag: "Economics",
@@ -1727,7 +1759,7 @@ const DASHBOARD_DATA = {
     {
       tag: "Evidence",
       title: "Evidence quality varies more than document length",
-      body: "Akij Essential and Ispat anchor their cards in dated internal data, while Benzol and Mediplex rely on dated public sources. BPL carries 672 [No data Provided] markers and Automobile returned a blank template. Length is not the same as proof."
+      body: "Akij Essential and Ispat anchor their cards in dated internal data, while Benzol and Mediplex rely on dated public sources. BPL leaves hundreds of fields marked [No data Provided] and Automobile returned a blank template. Length is not the same as proof."
     },
     {
       tag: "Scoring",

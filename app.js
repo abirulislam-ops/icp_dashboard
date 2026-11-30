@@ -433,7 +433,7 @@
               '<div class="check-item good">' + icon("check") + "<span><b>Not a substitute for approval.</b> A complete document still needs Sales Head review and SBU Head endorsement. Sign-off is a scored dimension.</span></div>" +
               '<div class="check-item good">' + icon("check") + "<span><b>Source.</b> " + stats.submitted + " ICP submissions received by 29 November 2026.</span></div>" +
             "</div>" +
-            '<p class="small muted" style="margin-top:14px">Data is presented on each SBU\'s stated basis. Revenue figures are not summed across SBUs because GMV, net revenue, invoiced revenue and ABP revenue are not comparable.</p>' +
+            '<p class="small muted" style="margin-top:14px">Data is presented on each SBU\'s stated basis. Revenue figures are not summed across SBUs because GMV, net revenue, invoiced revenue and ABP revenue are not comparable. Where a submission supplied no figure, FY25-26 actuals are sourced from the ERP (iBOSDDD, Sales - Local/Foreign/Wastage).</p>' +
           "</div>" +
         "</div>" +
       "</section>"
@@ -1180,10 +1180,14 @@
     }).join("");
 
     var dataGapRows = D.sbus.filter(hasDataGap).map(function (sbu) {
+      var erpNote = sbu.revenueDb || "Not in ERP";
       return (
         '<div class="data-gap-row">' +
           '<span class="monogram">' + esc(sbu.code) + "</span>" +
-          '<div class="data-gap-info"><strong>' + esc(sbu.name) + "</strong><p>" + esc(sbu.revenueNote) + "</p></div>" +
+          '<div class="data-gap-info"><strong>' + esc(sbu.name) + "</strong>" +
+            '<p>' + esc(sbu.revenueNote) + "</p>" +
+            '<p class="data-gap-erp">ERP FY25-26 revenue: <b>' + esc(erpNote) + "</b></p>" +
+          "</div>" +
           '<a class="btn btn-sm" href="#/sbu/' + sbu.id + '">Open ' + icon("arrow-right") + "</a>" +
         "</div>"
       );
@@ -1198,7 +1202,7 @@
       ) +
 
       (dataGapRows ? '<section class="section">' +
-        '<div class="section-head"><div><h2 class="section-title">Data gaps</h2><p class="section-note">SBUs where the brand custodian supplied no revenue figure. A data gap is distinct from an analysis or execution gap.</p></div><span class="small muted">' + D.sbus.filter(hasDataGap).length + ' SBUs</span></div>' +
+        '<div class="section-head"><div><h2 class="section-title">Data gaps</h2><p class="section-note">SBUs where the brand custodian supplied no revenue figure in the submission. ERP actuals are shown alongside so a submission gap can be separated from a genuine absence of revenue.</p></div><span class="small muted">' + D.sbus.filter(hasDataGap).length + ' SBUs</span></div>' +
         '<div class="card card-pad"><div class="data-gap-list">' + dataGapRows + "</div></div>" +
       "</section>" : "") +
 
@@ -1841,14 +1845,20 @@
     var nav = document.getElementById("sbuNav");
     if (!nav) return;
     nav.innerHTML = D.sbus.slice().sort(function (a, b) {
+      var diff = (b.revenueValue || 0) - (a.revenueValue || 0);
+      if (diff !== 0) return diff;
       return scoreOf(b) - scoreOf(a);
     }).map(function (sbu) {
       var score = scoreOf(sbu);
       var st = statusFor(score);
+      var rev = sbu.revenueDb || "";
+      var m = rev.match(/BDT\s*([\d,\.]+)\s*Cr/);
+      var compact = m ? m[1] + " Cr" : rev;
       return (
         '<a class="nav-link sbu-nav" href="#/sbu/' + sbu.id + '" data-route="sbu" data-id="' + sbu.id + '">' +
           '<span class="sbu-nav-code">' + esc(sbu.code) + "</span>" +
           '<span class="sbu-nav-name">' + esc(sbu.name) + "</span>" +
+          '<span class="sbu-nav-rev" title="FY25-26 revenue (ERP): ' + esc(rev) + '">' + esc(compact) + "</span>" +
           '<span class="sbu-nav-dot ' + st.className + '" title="' + score + '% complete"></span>' +
         "</a>"
       );
