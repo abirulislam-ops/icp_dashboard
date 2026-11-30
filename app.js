@@ -881,6 +881,9 @@
     if (sbu.id === "bpl" && typeof BPL_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, BPL_CONTENT);
     }
+    if (sbu.id === "apdl" && typeof APDL_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, APDL_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
