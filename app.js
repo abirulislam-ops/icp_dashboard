@@ -860,6 +860,9 @@
     if (sbu.id === "ispat" && typeof ISPAT_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, ISPAT_CONTENT);
     }
+    if (sbu.id === "enovar" && typeof ENOVAR_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, ENOVAR_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
