@@ -872,6 +872,9 @@
     if (sbu.id === "benzol" && typeof BENZOL_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, BENZOL_CONTENT);
     }
+    if (sbu.id === "orca" && typeof ORCA_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, ORCA_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
