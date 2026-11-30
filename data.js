@@ -85,7 +85,7 @@ const DASHBOARD_DATA = {
     cycle: "FY2026-27",
     preparedFor: "Managing Director, AKIJ Resource",
     updated: "29 November 2026",
-    totalSbus: 16,
+    totalSbus: 17,
     confidential: "Internal - Restricted to AKIJ Resource Management"
   },
 
@@ -1741,6 +1741,175 @@ const DASHBOARD_DATA = {
         "Confirm SBU Head and approve ICP-03 as Tier 1 focus.",
         "Finalise project inventory, unit mix and price list.",
         "Commission primary buyer research and set the credit/offer policy."
+      ]
+    },
+
+    {
+      id: "feed",
+      code: "FEED",
+      name: "AKIJ Feed",
+      legalName: "AKIJ Agro Foods Limited (AAFL)",
+      sector: "Agriculture & Animal Feed",
+      brands: "AKIJ Feed — cattle, poultry and aqua feed (Broiler, Layer, Sonali, Dairy, Beef, Fish)",
+      custodian: "Md. Moinuddin Pavel, Assistant Manager — Brand Marketing",
+      head: "SBU Head (name not verified in ERP dataset) — to confirm",
+      submissionDate: "29 Nov 2026",
+      version: "v1.2",
+      docStatus: "Draft — data update complete; Sales Head review and SBU Head endorsement pending",
+      period: "FY2025-26 actuals; FY2026-27 YTD to 29 Nov 2026; planning horizon FY2026-27 to FY2028-29",
+      sourceDoc: "AKIJ Feed ICP.docx",
+      sourceUrl: "https://docs.google.com/document/d/1_7esNzeQpyf6xKeoF1hzfCLjB7VY87ZQ/edit",
+      revenueBasis: "Net sales; FY25-26 actual and FY27 run-rate (Proposed)",
+      revenueActual: "BDT 893.1 Cr net (FY25-26)",
+      revenueTarget: "BDT 1,220 Cr net (FY27 Proposed — run-rate annualised)",
+      revenueNote: "Gross BDT 966.1 Cr, trade discount BDT 73.1 Cr (7.6% of gross). Net loss BDT 53.8 Cr over 23 months; contribution after cost-to-serve −2.3% of sales. No approved target exists (1,354 target lines, approved amount BDT 0).",
+      revenueDb: "BDT 966.1 Cr gross / 893.1 Cr net (FY25-26, ERP)",
+      revenueValue: 966.1,
+      dimensions: {
+        ownership: { s: 0.5, note: "Custodian named with a v1.0→v1.2 history; SBU Head name not verified in the ERP and the sign-off table is blank." },
+        register: { s: 1, note: "Seven coded ICPs (5 B2C farmer, 1 B2B channel, 1 B2B2C influencer); 96.8% of net sales covered by species." },
+        depth: { s: 0.5, note: "Full 19-part cards, but demographics and psychographics are largely [Evidence required] — no primary research." },
+        sizing: { s: 0.5, note: "SOM from ERP (BDT 893.1 Cr, ~0.165 Mn MT); TAM/SAM are [Evidence required]." },
+        revenue: { s: 1, note: "BDT 1,220 Cr Proposed target split by line and reconciled to FY25-26 actuals; full product × ICP plan." },
+        economics: { s: 0.5, note: "Income-statement gross margin and an allocated −2.3% contribution shown; COGS not posted, so ICP contribution is indicative." },
+        evidence: { s: 1, note: "81,741 ERP orders, partner master, farmer registration, conversion tracker and the Finance income statement are dated and cited." },
+        prioritisation: { s: 1, note: "Gates, Attractiveness and Fit scored separately with a matrix; four Tier 1 and three Tier 3 ICPs." },
+        execution: { s: 0.5, note: "Six-gap register and seven-initiative plan with owners, KPIs and a 90-day view; budgets are [Evidence required]." },
+        validation: { s: 0.5, note: "Checklist honestly scored (16 Yes, 9 No); Sales Head review and SBU Head endorsement pending." }
+      },
+      icps: [
+        {
+          code: "FEED-ICP-01",
+          name: "Commercial Poultry Farmers (Broiler, Layer & Sonali)",
+          type: "B2C",
+          tier: 1,
+          tierLabel: "Tier 1 - Invest & Defend",
+          segment: "~6,660 farmers (Est.); 108,596 MT",
+          revenue: "BDT 582.7 Cr",
+          share: "65.2%",
+          growth: "+53.2% YoY",
+          hero: "Broiler 101/102/103; Layer 201–207; Sonali 301/302 (50 kg)",
+          offer: "Trade discount 8.0% + field demonstration & technical service",
+          evidence: "Strong"
+        },
+        {
+          code: "FEED-ICP-02",
+          name: "Ruminant Farmers (Dairy & Beef Fattening)",
+          type: "B2C",
+          tier: 1,
+          tierLabel: "Tier 1 - Invest & Defend",
+          segment: "~1,740 farmers (Est.); 33,482 MT",
+          revenue: "BDT 140.5 Cr",
+          share: "15.7%",
+          growth: "+142.8% YoY (Beef +174.7%)",
+          hero: "Milk Booster (402); Beef Cattle (405); Beef Builder (403); Dairy Cattle (404/407)",
+          offer: "Discount 8.7% + Golden Growth campaign + weight-gain proof",
+          evidence: "Strong"
+        },
+        {
+          code: "FEED-ICP-03",
+          name: "Fish Farmers (Tilapia / Pangas)",
+          type: "B2C",
+          tier: 1,
+          tierLabel: "Tier 1 - Invest & Defend",
+          segment: "~750 farmers (Est.); ~22,730 MT",
+          revenue: "BDT 141.1 Cr",
+          share: "15.8%",
+          growth: "+64.1% YoY",
+          hero: "Tilapia 512–514; Pangus 521–526; Carp 532–536 (10/20/25 kg)",
+          offer: "Discount 5.9% (lowest) + growth-chart / testimonial proof",
+          evidence: "Strong"
+        },
+        {
+          code: "FEED-ICP-04",
+          name: "Marginal Farmers",
+          type: "B2C",
+          tier: 3,
+          tierLabel: "Tier 3 - Serve Efficiently",
+          segment: "~3,200 farmers (Est.)",
+          revenue: "Included in ICP-01–03",
+          share: "Cross-cutting",
+          growth: "Brand-promise access",
+          hero: "AKIJ Feed range (no entry pack — gap)",
+          offer: "Feed Mama AI, training, technical visit",
+          evidence: "Limited"
+        },
+        {
+          code: "FEED-ICP-05",
+          name: "Model Farmers",
+          type: "B2C",
+          tier: 3,
+          tierLabel: "Tier 3 - Serve Efficiently",
+          segment: "50–80 model farms (Est.)",
+          revenue: "Included in ICP-01–03",
+          share: "Cross-cutting",
+          growth: "Proof channel",
+          hero: "AKIJ Feed range + Model Farm Project",
+          offer: "Model Farm Project, demonstration, recognition",
+          evidence: "Limited"
+        },
+        {
+          code: "FEED-ICP-06",
+          name: "Channel Partners (Distributors, Dealers & Retailers)",
+          type: "B2B",
+          tier: 1,
+          tierLabel: "Tier 1 - Invest & Defend",
+          segment: "678 partners + 1,451 dealers",
+          revenue: "BDT 893.1 Cr (memo — billing)",
+          share: "100% (billing)",
+          growth: "Not additive",
+          hero: "Full AKIJ Feed range",
+          offer: "Discount 7.6% + dealer incentive (16 slabs) + activation",
+          evidence: "Strong"
+        },
+        {
+          code: "FEED-ICP-07",
+          name: "Technical Influencers (Vets & Livestock KOLs)",
+          type: "B2B2C",
+          tier: 3,
+          tierLabel: "Tier 3 - Maintain",
+          segment: "[Evidence required]",
+          revenue: "0 — influence only",
+          share: "0%",
+          growth: "Influence only",
+          hero: "N/A (influencer)",
+          offer: "Vet / KOL engagement, technical content",
+          evidence: "Limited"
+        }
+      ],
+      strengths: [
+        "The strongest ERP evidence trail in the portfolio: 81,741 orders at SKU level plus the Finance income statement.",
+        "Seven ICPs reconcile 96.8% of net sales by species, and the billing-relationship rule (ICP-06) prevents double counting.",
+        "Honest economics — the only SBU to disclose a net loss (BDT 53.8 Cr) and a negative contribution (−2.3%)."
+      ],
+      gaps: [
+        { id: "FEED-ICP-G-01", priority: "P0", title: "ICPs not validated on demographic or psychometric data", detail: "Segments are built on territory, species and farm type; psychographic type is qualitative. No farmer/partner survey or FGD has been run." },
+        { id: "FEED-ICP-G-02", priority: "P1", title: "Contribution by ICP is allocated, not measured", detail: "COGS is not posted on sales lines (numCogs empty), so ICP profitability is an allocation at blended cost ratios." },
+        { id: "FEED-ICP-G-03", priority: "P1", title: "No Customer 360 — farmer and partner IDs not linked", detail: "Partner IDs are unique but the farmer app uses separate IDs; farmer-level value cannot be traced to a dealer." },
+        { id: "FEED-ICP-G-04", priority: "P0", title: "No entry / small pack for marginal farmers", detail: "The smallest poultry pack is 50 kg; ~35% of the registered base cannot buy at an accessible pack size." },
+        { id: "FEED-ICP-G-05", priority: "P1", title: "No proof library or results repository", detail: "Proof types are defined but no content repository exists; switching proof depends on individual sales reps." },
+        { id: "FEED-ICP-G-06", priority: "P1", title: "Offer governance and margin floor not enforced", detail: "Discount is measurable (BDT 73.1 Cr) and the 7.6% margin floor is defined, but no approval matrix enforces it." }
+      ],
+      missing: [
+        "Validated demographic + psychometric profile per ICP",
+        "SKU-level COGS posting (numCogs)",
+        "Farmer-to-partner ID linkage (Customer 360)",
+        "Approved FY27 target (approved amount currently BDT 0)",
+        "5–10 kg entry pack for marginal farmers",
+        "Sales Head review and SBU Head endorsement"
+      ],
+      evidence: [
+        "ERP OMS sales header/row, Dec-2024 to 29-Nov-2026 (81,741 orders)",
+        "Business Partner Master — 678 partners",
+        "Farmer Registration — 9,412 records (9,150 active)",
+        "Dealer–Farmer Conversion Tracker — 411 records",
+        "Income Statement (Finance), 01-Jan-2025 to 28-Nov-2026",
+        "Annual Incentive Program for Dealers + Cattle Feed campaign files"
+      ],
+      nextActions: [
+        "Approve the 7-ICP grouping and Tier 1 focus (D-01) by 15 Dec 2026.",
+        "Release Sales MIS / DMS data and fund the farmer survey / FGD (D-02).",
+        "Finance to post SKU-level COGS so contribution stops being an allocation (D-18)."
       ]
     }
   ],

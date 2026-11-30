@@ -4384,6 +4384,11 @@ body.modal-open {
   color: var(--teal);
 }
 
+.pharma .t3 {
+  background: var(--muted-2);
+  color: #fff;
+}
+
 .pharma .no {
   background: var(--red-soft);
   color: var(--red);

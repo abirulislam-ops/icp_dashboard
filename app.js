@@ -899,6 +899,9 @@
     if (sbu.id === "automobile" && typeof AUTOMOBILE_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, AUTOMOBILE_CONTENT);
     }
+    if (sbu.id === "feed" && typeof FEED_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, FEED_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
