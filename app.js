@@ -884,6 +884,9 @@
     if (sbu.id === "apdl" && typeof APDL_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, APDL_CONTENT);
     }
+    if (sbu.id === "mediplex" && typeof MEDIPLEX_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, MEDIPLEX_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
