@@ -863,6 +863,9 @@
     if (sbu.id === "enovar" && typeof ENOVAR_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, ENOVAR_CONTENT);
     }
+    if (sbu.id === "air" && typeof AIR_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, AIR_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
