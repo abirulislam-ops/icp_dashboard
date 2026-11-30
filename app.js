@@ -866,6 +866,9 @@
     if (sbu.id === "air" && typeof AIR_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, AIR_CONTENT);
     }
+    if (sbu.id === "nextjobz" && typeof NEXTJOBZ_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, NEXTJOBZ_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
