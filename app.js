@@ -878,6 +878,9 @@
     if (sbu.id === "mediquip" && typeof MEDIQUIP_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, MEDIQUIP_CONTENT);
     }
+    if (sbu.id === "bpl" && typeof BPL_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, BPL_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
