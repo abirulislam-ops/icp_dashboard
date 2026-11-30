@@ -893,6 +893,9 @@
     if (sbu.id === "cement" && typeof CEMENT_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, CEMENT_CONTENT);
     }
+    if (sbu.id === "readymix" && typeof READYMIX_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, READYMIX_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
