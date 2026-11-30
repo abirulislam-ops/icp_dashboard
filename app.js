@@ -875,6 +875,9 @@
     if (sbu.id === "orca" && typeof ORCA_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, ORCA_CONTENT);
     }
+    if (sbu.id === "mediquip" && typeof MEDIQUIP_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, MEDIQUIP_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
