@@ -896,6 +896,9 @@
     if (sbu.id === "readymix" && typeof READYMIX_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, READYMIX_CONTENT);
     }
+    if (sbu.id === "automobile" && typeof AUTOMOBILE_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, AUTOMOBILE_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
