@@ -890,6 +890,9 @@
     if (sbu.id === "ibos" && typeof IBOS_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, IBOS_CONTENT);
     }
+    if (sbu.id === "cement" && typeof CEMENT_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, CEMENT_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
