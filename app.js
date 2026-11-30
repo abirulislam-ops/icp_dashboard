@@ -869,6 +869,9 @@
     if (sbu.id === "nextjobz" && typeof NEXTJOBZ_CONTENT !== "undefined") {
       return renderTemplateDetail(sbu, NEXTJOBZ_CONTENT);
     }
+    if (sbu.id === "benzol" && typeof BENZOL_CONTENT !== "undefined") {
+      return renderTemplateDetail(sbu, BENZOL_CONTENT);
+    }
 
     var score = scoreOf(sbu);
     var status = statusFor(score);
